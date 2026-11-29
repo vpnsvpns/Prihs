@@ -1,8 +1,8 @@
 #============================================================
 # Prihs Mihomo Subscription
 # Source: mifa.json
-# Nodes: 18 | Skipped/dupes: 1
-# Generated: 2026-11-28 19:37:27 UTC | convert_mifa.py (GitHub Actions)
+# Nodes: 46 | Skipped/dupes: 1
+# Generated: 2026-11-29 05:57:50 UTC | convert_mifa.py (GitHub Actions)
 # Mode: rule | Auto Select + Manual | RU-DIRECT: True
 #============================================================
 
@@ -76,21 +76,209 @@ sniffer:
         - 443
         - 8443
 proxies:
-  - name: Prihs Node 001 | 🇩🇪 Германия 1 Oracle Corporation
+  - name: Prihs Node 001 | 🇩🇪 Германия 1 xTom GmbH
+    type: vless
+    server: 104.19.229.21
+    port: 443
+    uuid: a25e0e1d-a6ee-41a7-89d6-5dda0e9a6c49
+    udp: true
+    tls: true
+    servername: worker3.libagom721.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /qllyWMia8CQn9X3A?ed=2560
+      headers:
+        Host: worker3.libagom721.workers.dev
+  - name: Prihs Node 002 | 🇩🇪 Германия 2 xTom GmbH
+    type: vless
+    server: 104.19.230.21
+    port: 443
+    uuid: a25e0e1d-a6ee-41a7-89d6-5dda0e9a6c49
+    udp: true
+    tls: true
+    servername: worker3.libagom721.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /qllyWMia8CQn9X3A?ed=2560
+      headers:
+        Host: worker3.libagom721.workers.dev
+  - name: Prihs Node 003 | 🇩🇪 Германия 3 xTom GmbH
+    type: vless
+    server: 8.6.112.0
+    port: 443
+    uuid: a25e0e1d-a6ee-41a7-89d6-5dda0e9a6c49
+    udp: true
+    tls: true
+    servername: worker3.libagom721.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /qllyWMia8CQn9X3A
+      headers:
+        Host: worker3.libagom721.workers.dev
+  - name: Prihs Node 004 | 🇩🇪 Германия 4 Arct Cloud
+    type: vless
+    server: 150.241.66.224
+    port: 443
+    uuid: 86baf393-1d50-44f2-ad6e-0bf0089fd334
+    udp: true
+    tls: true
+    servername: r-auto1.vpspanel.shop
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /y64dg77dnk7xzr5k
+      host: auto1.vpsphone.site
+  - name: Prihs Node 005 | 🇩🇪 Германия 5 Arct Cloud
+    type: vless
+    server: 144.31.236.106
+    port: 443
+    uuid: 86baf393-1d50-44f2-ad6e-0bf0089fd334
+    udp: true
+    tls: true
+    servername: r-de10.vpspanel.shop
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /y64dg77dnk7xzr5k
+      host: r-de10.vpspanel.shop
+  - name: Prihs Node 006 | 🇩🇪 Германия 6 YottaSrc
+    type: vless
+    server: 104.25.36.131
+    port: 443
+    uuid: 6620fbe6-2c8f-4e0a-ae1b-903b7f504862
+    udp: true
+    tls: true
+    servername: auto-scale-ad255b-gw.gdjbjfkbfbj.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /80017fc82a762c4a?ed=2560
+      headers:
+        Host: auto-scale-ad255b-gw.gdjbjfkbfbj.workers.dev
+  - name: Prihs Node 007 | 🇩🇪 Германия 7 YottaSrc
+    type: vless
+    server: 104.21.209.174
+    port: 443
+    uuid: 92720ee3-27b3-4204-ad2f-d5c8570a4404
+    udp: true
+    tls: true
+    servername: auth-api-fbb93f-gw.dev-team-63276e.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /0df6c30383d404f8?ed=2560
+      headers:
+        Host: auth-api-fbb93f-gw.dev-team-63276e.workers.dev
+  - name: Prihs Node 008 | 🇩🇪 Германия 8 Amazon.com, Inc.
     type: vless
     server: 154.197.64.252
     port: 443
-    uuid: be5fa620-fe55-4e34-87fb-c6b50c0b90c9
+    uuid: 783aaf61-33c6-4e9b-be63-db2dad0cd6db
     udp: true
     tls: true
-    servername: worker3.fosexej7666.workers.dev
+    servername: worker3.fifed36752.workers.dev
     client-fingerprint: firefox
     network: ws
     ws-opts:
       path: /LOGZPldfDGZEtuMh
       headers:
-        Host: worker3.fosexej7666.workers.dev
-  - name: Prihs Node 002 | 🇩🇪 Германия 2 Oracle Corporation
+        Host: worker3.fifed36752.workers.dev
+  - name: Prihs Node 009 | 🇩🇪 Германия 9 Aruba S.p.A.
+    type: vless
+    server: 188.114.98.0
+    port: 443
+    uuid: c2f1f999-365f-42a7-87e7-726cbd0753ae
+    udp: true
+    tls: true
+    servername: auth-api-8be4aa-gw.prod-relay-110934.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /294dd38929bdec5b?ed=2560
+      headers:
+        Host: auth-api-8be4aa-gw.prod-relay-110934.workers.dev
+  - name: Prihs Node 010 | 🇩🇪 Германия 10 Evgenii Konstantinov
+    type: vless
+    server: 212.16.92.29
+    port: 443
+    uuid: 6cf23cdc-8797-473d-9fc6-634a76439cf9
+    udp: true
+    tls: true
+    servername: mother-earth.fyi
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /api/v1/uploadFile
+      host: mother-earth.fyi
+  - name: Prihs Node 011 | 🇩🇪 Германия 11 Hetzner Online GmbH
+    type: vless
+    server: 188.114.98.5
+    port: 443
+    uuid: c3647117-baf4-4072-a872-fc762fc24ec9
+    udp: true
+    tls: true
+    servername: cdn-edge-2fba99-gw.eng-ops-7084b7.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /9ea36182644d0f1f?ed=2560
+      headers:
+        Host: cdn-edge-2fba99-gw.eng-ops-7084b7.workers.dev
+  - name: Prihs Node 012 | 🇩🇪 Германия 12 HOSTKEY B.V.
+    type: vless
+    server: 172.67.235.78
+    port: 443
+    uuid: 775c9d67-2ef3-47e8-8e23-656b68333da8
+    udp: true
+    tls: true
+    servername: web-flow-263808-gw.poryya22o.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /1e0b190b5bbf9d36?ed=2560
+      headers:
+        Host: web-flow-263808-gw.poryya22o.workers.dev
+  - name: Prihs Node 013 | 🇩🇪 Германия 13 Ilia Baikov
+    type: vless
+    server: 104.18.79.242
+    port: 443
+    uuid: bb2a729c-6185-4170-8769-6f5b9f64d5b8
+    udp: true
+    tls: true
+    servername: cloud-sync-3d1512-gw.maziarkish.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /11290579a72cdb4e?ed=2560
+      headers:
+        Host: cloud-sync-3d1512-gw.maziarkish.workers.dev
+  - name: Prihs Node 014 | 🇩🇪 Германия 14 IONOS SE
+    type: vless
+    server: 46.62.152.237
+    port: 8009
+    uuid: d5d738da-85e7-5ed0-fad0-491488c77ccf
+    udp: true
+    tls: true
+    servername: hy.cksurge.ir
+    client-fingerprint: firefox
+  - name: Prihs Node 015 | 🇩🇪 Германия 15 MVPS LTD
+    type: vless
+    server: 45.135.235.255
+    port: 443
+    uuid: d4079b66-b186-4725-b399-97a2ca46ed8f
+    udp: true
+    tls: true
+    servername: worker3.vefibe8662.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /HGCmKaXbRNqpZqMv?ed=2560
+      headers:
+        Host: worker3.vefibe8662.workers.dev
+  - name: Prihs Node 016 | 🇩🇪 Германия 16 Oracle Corporation
     type: vless
     server: 154.197.64.252
     port: 443
@@ -104,190 +292,413 @@ proxies:
       path: /JVfQVSkS4J96MY2Y
       headers:
         Host: worker3.keribe1542.workers.dev
-  - name: Prihs Node 003 | 🇩🇪 Германия 3 dataforest GmbH
+  - name: Prihs Node 017 | 🇩🇪 Германия 17 Podaon SIA
     type: vless
-    server: 185.18.250.2
+    server: 13.143.167.51
     port: 443
-    uuid: af3631e1-b5ca-430c-8d1c-bf6ea25041f4
+    uuid: 86baf393-1d50-44f2-ad6e-0bf0089fd334
     udp: true
     tls: true
-    servername: worker3.fotatoc62553.workers.dev
+    servername: de3.vpsphones.site
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /y64dg77dnk7xzr5k
+      host: de3.vpsphones.site
+  - name: Prihs Node 018 | 🇩🇪 Германия 18 Tabunscic Anatoli
+    type: vless
+    server: 188.114.98.0
+    port: 443
+    uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
+    udp: true
+    tls: true
+    servername: woodgrain.filnex.baby
     client-fingerprint: firefox
     network: ws
     ws-opts:
-      path: /ZSwEHuFy9lC7zgDp
+      path: /api/de2/stream
       headers:
-        Host: worker3.fotatoc62553.workers.dev
-  - name: Prihs Node 004 | 🇩🇪 Германия 4 FIRST SERVER, SOCIEDAD LIMITADA
+        Host: woodgrain.filnex.baby
+  - name: Prihs Node 019 | 🇩🇪 Германия 19 WAIcore Ltd
     type: vless
-    server: 45.135.235.255
-    port: 443
-    uuid: a3942a63-819f-4a68-bbbd-ffccedb0abd9
+    server: 208.103.161.2
+    port: 2083
+    uuid: b398ddde-edd8-4ba9-a218-eebd136913ad
     udp: true
     tls: true
-    servername: worker3.wimat94374.workers.dev
-    client-fingerprint: firefox
-    network: ws
-    ws-opts:
-      path: /NxEvrDKOG7eWhZ20?ed=2560
-      headers:
-        Host: worker3.wimat94374.workers.dev
-  - name: Prihs Node 005 | 🇩🇪 Германия 5 Hetzner Online GmbH
-    type: vless
-    server: 91.107.186.215
-    port: 443
-    uuid: 894bfb03-ccd6-46b8-bc62-42a081b3e539
-    udp: true
-    tls: true
-    servername: cd6-46b8-b-de-d.pclients.de
-    client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 006 | 🇩🇪 Германия 6 SERV.HOST GROUP LTD
-    type: vless
-    server: 13.143.183.24
-    port: 443
-    uuid: a7810e85-0ce5-41b8-9868-c9435618b85e
-    udp: true
-    tls: true
-    servername: cz.gamma-kvn.com
-    client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 007 | 🇳🇱 Нидерланды 1 Clouvider Limited
-    type: vless
-    server: 185.131.64.125
-    port: 443
-    uuid: fc45503f-8403-4f7e-b510-92fe2ede8ffa
-    udp: true
-    tls: true
-    servername: Liber1.b-cdn.net
+    servername: ZGqHW1lxrVKVdFe0t.17ys7jQ251.woRKeRs.DEV
     client-fingerprint: firefox
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: Liber1.b-cdn.net
-  - name: Prihs Node 008 | 🇳🇱 Нидерланды 2 FDCservers.net
+        Host: ZGqHW1lxrVKVdFe0t.17ys7jQ251.woRKeRs.DEV
+  - name: Prihs Node 020 | 🇺🇸 США 1 Unredacted Inc
     type: vless
-    server: 50.7.210.83
+    server: 151.101.193.242
     port: 443
-    uuid: a7810e85-0ce5-41b8-9868-c9435618b85e
+    uuid: 4612b62d-3bc7-4a12-9957-eda9797ddee6
     udp: true
     tls: true
-    servername: nl-ded1-2.gamma-kvn.com
-    client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 009 | 🇳🇱 Нидерланды 3 TechTies Inc.
-    type: vless
-    server: 91.92.47.57
-    port: 443
-    uuid: a7810e85-0ce5-41b8-9868-c9435618b85e
-    udp: true
-    tls: true
-    servername: vmheaven-tor3.sdvgamma.top
-    client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 010 | 🇳🇱 Нидерланды 4 Vuedge Tech LLC
-    type: vless
-    server: 104.18.3.64
-    port: 443
-    uuid: 8548b395-5ddd-43b4-886a-9473e43605da
-    udp: true
-    tls: true
-    servername: a1257.kqpgfib.store
-    client-fingerprint: firefox
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 4855af74b778699bbf6721ab2019229d280f1281
-  - name: Prihs Node 011 | 🇮🇩 Индонезия 1 PT. Media Antar Nusa
-    type: vless
-    server: 110.232.84.214
-    port: 443
-    uuid: c3d91e48-6d7c-406d-aea3-b99c575dcd80
-    udp: true
-    tls: true
-    servername: id1vpn.jagoanip.my.id
+    servername: barbered-mattocks.video-streams.org
     client-fingerprint: firefox
     network: ws
     ws-opts:
-      path: /vless
+      path: /ws
       headers:
-        Host: id1vpn.jagoanip.my.id
-  - name: Prihs Node 012 | 🇫🇮 Финляндия 1 Hetzner Online GmbH
+        Host: barbered-mattocks.video-streams.org
+  - name: Prihs Node 021 | 🇺🇸 США 2 Unredacted Inc
     type: vless
-    server: 89.167.80.209
+    server: 151.101.193.242
     port: 443
-    uuid: 87bd811a-09d0-4eb8-a391-2d3b739ab4c3
+    uuid: 943bbd69-e076-4113-9953-349ab535b6ef
     udp: true
     tls: true
-    servername: edge-test-01.arrowinout.com
+    servername: fearfully-tilt.cdn-content.com
     client-fingerprint: firefox
-  - name: Prihs Node 013 | 🇫🇮 Финляндия 2 Hetzner Online GmbH
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: fearfully-tilt.cdn-content.com
+  - name: Prihs Node 022 | 🇺🇸 США 3 Unredacted Inc
     type: vless
-    server: 65.109.197.143
+    server: 146.75.117.242
     port: 443
-    uuid: 894bfb03-ccd6-46b8-bc62-42a081b3e539
+    uuid: 943bbd69-e076-4113-9953-349ab535b6ef
     udp: true
     tls: true
-    servername: cd6-46b8-b-fi-d.pclients.de
+    servername: fearfully-tilt.cdn-content.com
     client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 014 | 🇪🇪 Эстония 1 Orion Network Limited
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: fearfully-tilt.cdn-content.com
+  - name: Prihs Node 023 | 🇺🇸 США 4 Unredacted Inc
     type: vless
-    server: 196.198.111.173
+    server: 146.75.117.242
+    port: 443
+    uuid: 4612b62d-3bc7-4a12-9957-eda9797ddee6
+    udp: true
+    tls: true
+    servername: barbered-mattocks.video-streams.org
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: barbered-mattocks.video-streams.org
+  - name: Prihs Node 024 | 🇺🇸 США 5 Ilia Baikov
+    type: vless
+    server: 138.128.220.159
     port: 8443
-    uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    uuid: f09b4bbe-a817-48aa-b698-1c537f7c4cb0
     udp: true
     tls: true
-    servername: usr-6b09ce88-api-v3.alcors.net
+    servername: next-8zs.pages.dev
     client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 015 | 🇪🇪 Эстония 2 Orion Network Limited
+    network: ws
+    ws-opts:
+      path: /f09b4bbe-a817-48aa-b698-1c537f7c4cb0
+      headers:
+        Host: next-8zs.pages.dev
+  - name: Prihs Node 025 | 🇺🇸 США 6 Ilia Baikov
     type: vless
-    server: 196.198.111.189
+    server: 113.20.5.18
     port: 8443
-    uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    uuid: f09b4bbe-a817-48aa-b698-1c537f7c4cb0
     udp: true
     tls: true
-    servername: usr-6b09ce88-api-v3.alcors.net
+    servername: next-8zs.pages.dev
     client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 016 | 🇵🇱 Польша PowerRDP Network LTD
+    network: ws
+    ws-opts:
+      path: /f09b4bbe-a817-48aa-b698-1c537f7c4cb0?ed=2048
+      headers:
+        Host: next-8zs.pages.dev
+  - name: Prihs Node 026 | 🇺🇸 США 7 Amazon.com, Inc.
     type: vless
-    server: 177.1.193.52
-    port: 443
-    uuid: 2cd32135-6d4d-498e-82f8-42d68ae12792
+    server: 208.103.161.2
+    port: 2083
+    uuid: edeb6e83-2de8-4e2c-a44d-656ae2991278
     udp: true
     tls: true
-    servername: pl.vitalbest.site
+    servername: RayaN15-90e49Yiz-v3.rAYan-15.workeRS.deV
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: RayaN15-90e49Yiz-v3.rAYan-15.workeRS.deV
+  - name: Prihs Node 027 | 🇺🇸 США 8 DigitalOcean, LLC
+    type: vless
+    server: 23.27.245.165
+    port: 8443
+    uuid: f09b4bbe-a817-48aa-b698-1c537f7c4cb0
+    udp: true
+    tls: true
+    servername: next-8zs.pages.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /f09b4bbe-a817-48aa-b698-1c537f7c4cb0?ed=2048
+      headers:
+        Host: next-8zs.pages.dev
+  - name: Prihs Node 028 | 🇺🇸 США 9 UPHOST SOLUTIONS LIMITED
+    type: vless
+    server: 2.26.178.94
+    port: 8443
+    uuid: 68d73aae-ed88-4546-becf-32c2104ca77f
+    udp: true
+    tls: true
+    servername: gr.federal-usa.com
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /ws
+      headers:
+        Host: gr.federal-usa.com
+  - name: Prihs Node 029 | 🇸🇪 Швеция 1 Beafort Limited
+    type: vless
+    server: 95.215.108.91
+    port: 2083
+    uuid: fb721937-6284-0021-9cbd-c3ba2cb66b4a
+    udp: true
+    tls: true
+    servername: 95-215-108-91.sslip.io
     client-fingerprint: firefox
     network: xhttp
     xhttp-opts:
-      path: /xh
-      host: pl.vitalbest.site
-  - name: Prihs Node 017 | 🇷🇴 Румыния INTERKVM HOST SRL
+      path: /transport/xhttp
+      host: 95-215-108-91.sslip.io
+  - name: Prihs Node 030 | 🇸🇪 Швеция 2 Beafort Limited
     type: vless
-    server: 162.249.125.156
-    port: 443
-    uuid: a7810e85-0ce5-41b8-9868-c9435618b85e
+    server: 95.215.108.91
+    port: 2083
+    uuid: fb721937-6284-000b-9cbd-c3ba2cb66b4a
     udp: true
     tls: true
-    servername: romania.gamma-kvn.com
+    servername: 95-215-108-91.sslip.io
     client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: Prihs Node 018 | 🇸🇬 Сингапур Akamai Technologies, Inc.
+    network: xhttp
+    xhttp-opts:
+      path: /transport/xhttp
+      host: 95-215-108-91.sslip.io
+  - name: Prihs Node 031 | 🇸🇪 Швеция 3 Beafort Limited
     type: vless
-    server: 141.193.213.20
-    port: 8443
-    uuid: 131e581e-42c2-474d-a22f-91d19f5b4652
+    server: 95.215.108.91
+    port: 2083
+    uuid: fb721937-6284-001e-9cbd-c3ba2cb66b4a
     udp: true
     tls: true
-    servername: sg16.gigaray.store
+    servername: 95-215-108-91.sslip.io
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /transport/xhttp
+      host: 95-215-108-91.sslip.io
+  - name: Prihs Node 032 | 🇸🇪 Швеция 4 Beafort Limited
+    type: vless
+    server: 95.215.108.91
+    port: 2083
+    uuid: fb721937-6284-001d-9cbd-c3ba2cb66b4a
+    udp: true
+    tls: true
+    servername: 95-215-108-91.sslip.io
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /transport/xhttp
+      host: 95-215-108-91.sslip.io
+  - name: Prihs Node 033 | 🇭🇰 Гонконг 1 Cloudflare, Inc.
+    type: vless
+    server: 216.236.51.44
+    port: 1891
+    uuid: e9923122-5d88-43f1-8548-5771d7750ef5
+    udp: true
+    tls: true
+    servername: senflarelink-node-71i.pages.dev
     client-fingerprint: firefox
     network: ws
     ws-opts:
-      path: /gigaray
+      path: /
       headers:
-        Host: sg16.gigaray.store
+        Host: senflarelink-node-71i.pages.dev
+  - name: Prihs Node 034 | 🇭🇰 Гонконг 2 Cloudflare, Inc.
+    type: vless
+    server: 216.236.51.44
+    port: 1891
+    uuid: e9923122-5d88-43f1-8548-5771d7750ef5
+    udp: true
+    tls: true
+    servername: senflarelink-node-71i.pages.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /flow=
+      headers:
+        Host: senflarelink-node-71i.pages.dev
+  - name: Prihs Node 035 | 🇭🇰 Гонконг 3 AKILE LTD
+    type: vless
+    server: 46.8.101.232
+    port: 8443
+    uuid: f09b4bbe-a817-48aa-b698-1c537f7c4cb0
+    udp: true
+    tls: true
+    servername: next-8zs.pages.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /f09b4bbe-a817-48aa-b698-1c537f7c4cb0
+      headers:
+        Host: next-8zs.pages.dev
+  - name: Prihs Node 036 | 🇬🇧 Великобритания 1 AEZA GROUP LLC
+    type: vless
+    server: 185.18.250.2
+    port: 443
+    uuid: 5b20b66b-5e7e-4c00-a3b0-ce5de8611c4d
+    udp: true
+    tls: true
+    servername: worker3.simax49258.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /6q9UJmS2CckAEFb1?ed=2560
+      headers:
+        Host: worker3.simax49258.workers.dev
+  - name: Prihs Node 037 | 🇬🇧 Великобритания 2 OVH SAS
+    type: vless
+    server: 208.103.161.2
+    port: 2087
+    uuid: 0201af77-da3f-4aea-95e1-d35c98ec1b21
+    udp: true
+    tls: true
+    servername: rayAn03-9wwNe2e6-v1.raYan-03.worKers.dEV
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: rayAn03-9wwNe2e6-v1.raYan-03.worKers.dEV
+  - name: Prihs Node 038 | 🇳🇱 Нидерланды 1 Cloudflare, Inc.
+    type: vless
+    server: 188.253.25.212
+    port: 443
+    uuid: 50414e45-4c5f-5a45-5553-c1fdcffbbe65
+    udp: true
+    tls: true
+    servername: c6zu9behu5bs.wf209v5eewrf.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /stream/PANEL_ZEUS/c1fdcffbbe65
+      headers:
+        Host: c6zu9behu5bs.wf209v5eewrf.workers.dev
+  - name: Prihs Node 039 | 🇳🇱 Нидерланды 2 RouterHosting LLC
+    type: vless
+    server: 2.26.224.36
+    port: 2101
+    uuid: 86baf393-1d50-44f2-ad6e-0bf0089fd334
+    udp: true
+    tls: true
+    servername: ams1.vpsphone.site
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /y64dg77dnk7xzr5k
+      host: ams1.vpsphone.site
+  - name: Prihs Node 040 | 🇵🇱 Польша 1 HOSTES LTD
+    type: vless
+    server: 72.56.69.70
+    port: 443
+    uuid: 00799b08-1090-4ed3-bec0-0fa26816a703
+    udp: true
+    tls: true
+    servername: plaksa.bootless.ru
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /api/v2/stream
+      host: plaksa.bootless.ru
+  - name: Prihs Node 041 | 🇨🇭 Швейцария 1 ASTRA NETWORKS LTD
+    type: vless
+    server: 95.215.108.91
+    port: 2083
+    uuid: fb721937-6284-4892-9cbd-c3ba2cb66b4a
+    udp: true
+    tls: true
+    servername: 95-215-108-91.sslip.io
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /transport/xhttp
+      host: 95-215-108-91.sslip.io
+  - name: Prihs Node 042 | 🇨🇭 Швейцария 2 Cloudflare, Inc.
+    type: vless
+    server: 194.154.29.245
+    port: 443
+    uuid: 50414e45-4c5f-5a45-5553-442eb64cf8be
+    udp: true
+    tls: true
+    servername: 2gz7b3ebutms.ergte1098ewtg.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /stream/PANEL_ZEUS/442eb64cf8be
+      headers:
+        Host: 2gz7b3ebutms.ergte1098ewtg.workers.dev
+  - name: Prihs Node 043 | 🇮🇪 Ирландия M247 Europe SRL
+    type: vless
+    server: 2.26.224.36
+    port: 2098
+    uuid: 86baf393-1d50-44f2-ad6e-0bf0089fd334
+    udp: true
+    tls: true
+    servername: ie1.vpsphones.site
+    client-fingerprint: firefox
+    network: xhttp
+    xhttp-opts:
+      path: /y64dg77dnk7xzr5k
+      host: ie1.vpsphones.site
+  - name: Prihs Node 044 | 🇷🇺 Россия Cloudflare, Inc.
+    type: vless
+    server: 103.116.7.10
+    port: 2053
+    uuid: 50414e45-4c5f-5a45-5553-9c45f3fee7fb
+    udp: true
+    tls: true
+    servername: dzzxiyeku44s.mahdihonarvar5.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /stream/PANEL_ZEUS/9c45f3fee7fb
+      headers:
+        Host: dzzxiyeku44s.mahdihonarvar5.workers.dev
+  - name: Prihs Node 045 | 🇹🇷 Турция Mahsum Celik trading as ServerPlusInternet Sunucu Hizmetleri
+    type: vless
+    server: 172.67.209.246
+    port: 443
+    uuid: 50414e45-4c5f-5a45-5553-3491f38fc8f6
+    udp: true
+    tls: true
+    servername: rezblheru5ds.8cznx9eeukls.workers.dev
+    client-fingerprint: firefox
+    network: ws
+    ws-opts:
+      path: /stream/PANEL_ZEUS/3491f38fc8f6/loc-0
+      headers:
+        Host: rezblheru5ds.8cznx9eeukls.workers.dev
+  - name: Prihs Node 046 | 🇫🇮 Финляндия Orion Network Limited
+    type: vless
+    server: 165.231.157.162
+    port: 8443
+    uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+    udp: true
+    tls: true
+    servername: usr-6b09ce88-api-v3.alcors.net
+    client-fingerprint: firefox
+    flow: xtls-rprx-vision
 proxy-groups:
   - name: Prihs Auto Select
     type: url-test
