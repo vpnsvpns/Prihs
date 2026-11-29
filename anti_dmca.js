@@ -1,7 +1,7 @@
 /**
  * Standalone Anti-DMCA & Anti-Censorship Plugin for Lampa
  * 
- * Совместим с любой версией Лампы (LG webOS, Samsung Tizen, Android TV, ПК, Браузер)
+ * Совместим со всеми версиями Лампы (webOS, Tizen, Android TV, ПК, Браузер)
  * Снимает блокировки правообладателей (DMCA), региональные ограничения (ЛГБТ)
  * и возвращает онлайн-просмотр без вмешательства в работу TMDB прокси.
  */
@@ -65,15 +65,49 @@
 
     lockSettings();
 
-    // 4. Очистка карточки от блокировок
+    // 4. Очистка карточки от блокировок и нормализация полей
     function unblock(card) {
-        if (!card || typeof card !== 'object') return;
+        if (!card || typeof card !== 'object') return card;
         card.blocked = false;
         card.lgbt = false;
 
+        // Нормализация названия для фильмов и сериалов
+        var title = card.title || card.name || card.original_title || card.original_name || '';
+        if (typeof card.title !== 'string' || !card.title) card.title = title;
+        if (typeof card.name !== 'string' || !card.name) card.name = title;
+
+        if (typeof card.overview !== 'string') card.overview = card.overview || '';
+        if (typeof card.tagline !== 'string') card.tagline = card.tagline || '';
+
+        if (!card.production_countries || !Array.isArray(card.production_countries)) {
+            card.production_countries = [];
+        }
+        if (!card.genres || !Array.isArray(card.genres)) {
+            card.genres = [];
+        }
+        if (!card.production_companies || !Array.isArray(card.production_companies)) {
+            card.production_companies = [];
+        }
+
         if (card.movie && typeof card.movie === 'object') {
-            card.movie.blocked = false;
-            card.movie.lgbt = false;
+            unblock(card.movie);
+        }
+        return card;
+    }
+
+    function wrapFull(targetObj, fnName) {
+        if (targetObj && targetObj[fnName] && !targetObj[fnName].__anti_dmca) {
+            var orig = targetObj[fnName];
+            targetObj[fnName] = function (params, oncomplete, onerror) {
+                return orig.call(targetObj, params, function (data) {
+                    if (data) {
+                        if (data.movie) unblock(data.movie);
+                        unblock(data);
+                    }
+                    if (oncomplete) oncomplete(data);
+                }, onerror);
+            };
+            targetObj[fnName].__anti_dmca = true;
         }
     }
 
@@ -83,17 +117,25 @@
 
         lockSettings();
 
-        // 1. Отключаем проверку DMCA в Utils (чтобы TMDB не отменял загрузку карточки с ошибкой)
+        // 1. Отключаем проверку DMCA в Utils (чтобы TMDB не вызывал onerror() при открытии)
         if (L.Utils) {
             L.Utils.dcma = function () {
                 return false;
             };
         }
 
-        // 2. Страховка TMDB.parseCountries: всегда возвращать массив
+        // 2. Снимаем флаги blocked и нормализуем карточку в Api.full
+        if (L.Api) {
+            wrapFull(L.Api, 'full');
+            if (L.Api.sources && L.Api.sources.tmdb) {
+                wrapFull(L.Api.sources.tmdb, 'full');
+            }
+        }
+
+        // 3. Страховка TMDB.parseCountries: всегда возвращать массив
         if (L.TMDB && typeof L.TMDB.parseCountries === 'function' && !L.TMDB.parseCountries.__anti_dmca) {
             var origParseCountries = L.TMDB.parseCountries;
-            L.TMDB.parseCountries = function (movie) {
+            L.TMDB.parseCountries = function () {
                 try {
                     var res = origParseCountries.apply(this, arguments);
                     return Array.isArray(res) ? res : [];
@@ -103,9 +145,20 @@
             };
             L.TMDB.parseCountries.__anti_dmca = true;
         }
+        if (L.Api && L.Api.sources && L.Api.sources.tmdb && typeof L.Api.sources.tmdb.parseCountries === 'function' && !L.Api.sources.tmdb.parseCountries.__anti_dmca) {
+            var origParseCountries2 = L.Api.sources.tmdb.parseCountries;
+            L.Api.sources.tmdb.parseCountries = function () {
+                try {
+                    var res2 = origParseCountries2.apply(this, arguments);
+                    return Array.isArray(res2) ? res2 : [];
+                } catch (e) {
+                    return [];
+                }
+            };
+            L.Api.sources.tmdb.parseCountries.__anti_dmca = true;
+        }
 
-        // 3. Отключаем перехват карточек сервисом Кинопоиска
-        // (устраняет скрытие кнопок балансеров и вызов несуществующего Android.openBrowser)
+        // 4. Отключаем перехват карточек Кинопоиском (возвращает кнопки плееров и балансеров)
         if (L.ServiceKinopoisk) {
             L.ServiceKinopoisk.find = function () {
                 return null;
@@ -120,12 +173,12 @@
             }
         }
 
-        // 4. Отключаем ключевые слова для ЛГБТ блокировки
+        // 5. Отключаем ключевые слова для ЛГБТ блокировки
         if (window.Keys && window.Keys.lgbt) {
             window.Keys.lgbt = [];
         }
 
-        // 5. Отключаем блокировку в хранилище Storage
+        // 6. Отключаем блокировку в хранилище Storage
         if (L.Storage) {
             try {
                 L.Storage.set('lgbt_content_block', false);
@@ -140,7 +193,7 @@
             } catch (e) {}
         }
 
-        // 6. Снимаем флаги блокировки во всех событиях карточки
+        // 7. Снимаем флаги блокировки во всех событиях карточки
         if (L.Listener && !L.Listener.__anti_dmca_installed) {
             L.Listener.follow('full', function (e) {
                 if (!e) return;
