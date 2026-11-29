@@ -1,7 +1,7 @@
 /**
- * Standalone Anti-DMCA & Anti-Censorship Plugin for Lampa
+ * Standalone Anti-DMCA & Anti-Censorship Plugin for Lampa23
  * 
- * Работает в любой сборке Лампы (MSX, TV, Android, WebOS, Tizen, Браузер, ПК)
+ * Совместим с любой версией Лампы (LG webOS, Samsung Tizen, Android TV, ПК, Браузер)
  * Снимает блокировки правообладателей (DMCA), региональные ограничения (ЛГБТ)
  * и отключение кнопок онлайн-плееров сервисом Кинопоиска.
  */
@@ -11,7 +11,14 @@
     if (window.__lampa_anti_dmca_installed) return;
     window.__lampa_anti_dmca_installed = true;
 
-    // Безопасная полифилл-заглушка для Android на любых платформах (WebOS, Tizen, ПК, браузер)
+    // 1. Защита от бага Лампы `countries.join is not a function`
+    if (typeof String.prototype.join !== 'function') {
+        String.prototype.join = function () {
+            return this.toString();
+        };
+    }
+
+    // 2. Безопасная полифилл-заглушка для Android на любых платформах (WebOS, Tizen, ПК, браузер)
     if (typeof window.Android === 'undefined') {
         window.Android = {
             openBrowser: function (url) {
@@ -22,7 +29,7 @@
         };
     }
 
-    // 1. Блокировка флагов в глобальных настройках Lampa
+    // 3. Блокировка флагов цензуры в глобальных настройках Lampa
     function lockSettings() {
         try {
             if (!window.lampa_settings) window.lampa_settings = {};
@@ -58,14 +65,28 @@
 
     lockSettings();
 
-    // 2. Очистка карточки и метаданных от блокировок
+    // 4. Очистка карточки и метаданных от блокировок + страховка обязательных массивов
     function cleanCard(card) {
         if (!card || typeof card !== 'object') return card;
         card.blocked = false;
         card.lgbt = false;
+
+        if (!card.production_countries || !Array.isArray(card.production_countries)) {
+            card.production_countries = [];
+        }
+        if (!card.genres || !Array.isArray(card.genres)) {
+            card.genres = [];
+        }
+
         if (card.movie && typeof card.movie === 'object') {
             card.movie.blocked = false;
             card.movie.lgbt = false;
+            if (!card.movie.production_countries || !Array.isArray(card.movie.production_countries)) {
+                card.movie.production_countries = [];
+            }
+            if (!card.movie.genres || !Array.isArray(card.movie.genres)) {
+                card.movie.genres = [];
+            }
         }
         return card;
     }
@@ -81,6 +102,41 @@
             L.Utils.dcma = function () {
                 return false;
             };
+        }
+
+        // Страховка TMDB.parseCountries: всегда возвращать массив
+        if (L.TMDB && typeof L.TMDB.parseCountries === 'function' && !L.TMDB.parseCountries.__anti_dmca) {
+            var origParseCountries = L.TMDB.parseCountries;
+            L.TMDB.parseCountries = function (movie) {
+                try {
+                    var res = origParseCountries.apply(this, arguments);
+                    return Array.isArray(res) ? res : [];
+                } catch (e) {
+                    return [];
+                }
+            };
+            L.TMDB.parseCountries.__anti_dmca = true;
+        }
+
+        // Страховка источников Api.sources (tmdb / cub)
+        if (L.Api && L.Api.sources) {
+            for (var sourceKey in L.Api.sources) {
+                var src = L.Api.sources[sourceKey];
+                if (src && typeof src.parseCountries === 'function' && !src.parseCountries.__anti_dmca) {
+                    (function (s) {
+                        var orig = s.parseCountries;
+                        s.parseCountries = function () {
+                            try {
+                                var r = orig.apply(this, arguments);
+                                return Array.isArray(r) ? r : [];
+                            } catch (e) {
+                                return [];
+                            }
+                        };
+                        s.parseCountries.__anti_dmca = true;
+                    })(src);
+                }
+            }
         }
 
         // Отключаем перехват карточек сервисом Кинопоиска
@@ -104,7 +160,7 @@
             window.Keys.lgbt = [];
         }
 
-        // Отключаем блокировку в хранилище
+        // Отключаем блокировку в хранилище Storage
         if (L.Storage) {
             try {
                 L.Storage.set('lgbt_content_block', false);
@@ -184,7 +240,7 @@
             L.TMDB.full.__anti_dmca = true;
         }
 
-        // Подписка на события Lampa
+        // Подписка на системные события Lampa
         if (L.Listener && !L.Listener.__anti_dmca_installed) {
             // События карточки (start, build, complite)
             L.Listener.follow('full', function (e) {
@@ -218,7 +274,6 @@
         }
     }
 
-    // Инициализация при старте и периодический контроль
     init();
     setInterval(init, 2000);
 
