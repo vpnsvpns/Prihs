@@ -1,5 +1,5 @@
 /**
- * Standalone Anti-DMCA & Anti-Censorship Plugin for Lampa23
+ * Standalone Anti-DMCA & Anti-Censorship Plugin for Lampa
  * 
  * Совместим с любой версией Лампы (LG webOS, Samsung Tizen, Android TV, ПК, Браузер)
  * Снимает блокировки правообладателей (DMCA), региональные ограничения (ЛГБТ)
@@ -65,28 +65,35 @@
 
     lockSettings();
 
-    // 4. Очистка карточки и метаданных от блокировок + страховка обязательных массивов
+    // 4. Очистка карточки и метаданных от блокировок + полная нормализация полей
     function cleanCard(card) {
         if (!card || typeof card !== 'object') return card;
         card.blocked = false;
         card.lgbt = false;
 
+        // Нормализация названий (в сериалах TMDB даёт name, а в фильмах title; отсутствие title роняет Лампу)
+        var title = card.title || card.name || card.original_title || card.original_name || '';
+        if (typeof card.title !== 'string' || !card.title) card.title = title;
+        if (typeof card.name !== 'string' || !card.name) card.name = title;
+        if (typeof card.original_title !== 'string' || !card.original_title) card.original_title = card.original_name || card.title || '';
+        if (typeof card.original_name !== 'string' || !card.original_name) card.original_name = card.original_title || card.name || '';
+
+        if (typeof card.overview !== 'string') card.overview = card.overview || '';
+        if (typeof card.tagline !== 'string') card.tagline = card.tagline || '';
+
+        // Страховка обязательных массивов для шаблонов Лампы
         if (!card.production_countries || !Array.isArray(card.production_countries)) {
             card.production_countries = [];
         }
         if (!card.genres || !Array.isArray(card.genres)) {
             card.genres = [];
         }
+        if (!card.production_companies || !Array.isArray(card.production_companies)) {
+            card.production_companies = [];
+        }
 
         if (card.movie && typeof card.movie === 'object') {
-            card.movie.blocked = false;
-            card.movie.lgbt = false;
-            if (!card.movie.production_countries || !Array.isArray(card.movie.production_countries)) {
-                card.movie.production_countries = [];
-            }
-            if (!card.movie.genres || !Array.isArray(card.movie.genres)) {
-                card.movie.genres = [];
-            }
+            cleanCard(card.movie);
         }
         return card;
     }
