@@ -1,8 +1,8 @@
 #============================================================
 # Prihs Mihomo Subscription
 # Source: mifa.json
-# Nodes: 180 | Skipped/dupes: 3
-# Generated: 2026-12-08 01:25:56 UTC | convert_mifa.py (GitHub Actions)
+# Nodes: 47 | Skipped/dupes: 0
+# Generated: 2026-12-08 17:45:46 UTC | convert_mifa.py (GitHub Actions)
 # Mode: rule | Auto Select + Manual | RU-DIRECT: True
 #============================================================
 
@@ -76,138 +76,53 @@ sniffer:
         - 443
         - 8443
 proxies:
-  - name: "Prihs Node 001 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #005 | YT×GPT×TG×GEM | 139ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #005 | YT×GPT×TG×GEM | 139ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    port: 443
-    cipher: ""
-    password: ""
+  - name: "Prihs Node 001 | BUNKER ⚡ | Россия 🇷🇺 #01 | YT×TG×GPT×GEM | 42ms"
+    type: vless
+    server: 46.149.68.20
+    port: 2101
+    uuid: 4e2534df-7edd-40a7-9da9-9e8eb80cd4e9
     udp: true
-  - name: "Prihs Node 002 | BUNKER ⚡ | Майотта 🇾🇹 #006 | GEM×TG×YT×GPT | 141ms"
+    tls: true
+    servername: ads.x5.ru
+    client-fingerprint: ios
+    reality-opts:
+      public-key: 4JIaQ77h0-DJ-EmVJe_9bIxPBsxp7Drr4cJPC5ICN1U
+      short-id: af6bd9c40ec3b19b
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 002 | BUNKER ⚡ | Россия 🇷🇺 #02 | YT×TG×GPT×GEM | 45ms"
+    type: vless
+    server: 46.149.68.20
+    port: 2101
+    uuid: 4e2534df-7edd-40a7-9da9-9e8eb80cd4e9
+    udp: true
+    tls: true
+    servername: ads.x5.ru
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: 4JIaQ77h0-DJ-EmVJe_9bIxPBsxp7Drr4cJPC5ICN1U
+      short-id: af6bd9c40ec3b19b
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 003 | BUNKER ⚡ | Швейцария 🇨🇭 #03 | YT×TG×GPT×GEM | 65ms"
+    type: vless
+    server: 186.190.215.47
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    udp: true
+    tls: true
+    servername: cloudflare.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 004 | BUNKER ⚡ | Германия 🇩🇪 #04 | YT×TG×GPT×GEM | 69ms"
     type: ss
     server: 193.108.116.98
     port: 19999
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 003 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #007 | GEM×TG×YT×GPT | 141ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #007 | GEM×TG×YT×GPT | 141ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 004 | BUNKER ⚡ | Швейцария 🇨🇭 #008 | GPT×TG×GEM×YT | 141ms"
-    type: vless
-    server: 186.190.215.47
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 005 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Германия 🇩🇪 #009 | YT×GPT×TG×GEM | 142ms\",\"add\":\"185.177.229.95\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Германия 🇩🇪 #009 | YT×GPT×TG×GEM | 142ms\",\"add\":\"185.177.229.95\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 006 | BUNKER ⚡ | Франция 🇫🇷 #010 | GEM×TG×YT×GPT | 143ms"
-    type: vless
-    server: 167.17.64.176
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 007 | BUNKER ⚡ | Майотта 🇾🇹 #011 | YT×GPT×TG×GEM | 145ms"
-    type: ss
-    server: 79.137.99.183
-    port: 19999
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "Prihs Node 008 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #012 | YT×GPT×TG×GEM | 146ms\",\"add\":\"79.137.99.183\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #012 | YT×GPT×TG×GEM | 146ms\",\"add\":\"79.137.99.183\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 009 | BUNKER ⚡ | Майотта 🇾🇹 #013 | YT×GPT×TG×GEM | 147ms"
-    type: vless
-    server: 31.58.182.10
-    port: 443
-    uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-    udp: true
-    tls: true
-    servername: 31-58-182-10.sslip.io
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: m0IFq-dqKgxqezj9LVq_lgr3rhL_2BIZHM4C7Jybmwc
-      short-id: 011cbb7196964a86
-    network: grpc
-    grpc-opts:
-      grpc-service-name: grpc
-  - name: "Prihs Node 010 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #014 | YT×GPT×TG×GEM | 147ms\",\"add\":\"172.99.189.239\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #014 | YT×GPT×TG×GEM | 147ms\",\"add\":\"172.99.189.239\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 011 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #015 | YT×GPT×TG×GEM | 150ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #015 | YT×GPT×TG×GEM | 150ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 012 | BUNKER ⚡ | Швейцария 🇨🇭 #016 | GPT×TG×GEM×YT | 151ms"
-    type: vless
-    server: 186.190.215.47
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 013 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #017 | YT×GPT×TG×GEM | 152ms\",\"add\":\"91.134.35.72\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #017 | YT×GPT×TG×GEM | 152ms\",\"add\":\"91.134.35.72\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 014 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #018 | YT×GPT×TG×GEM | 152ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #018 | YT×GPT×TG×GEM | 152ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 015 | BUNKER ⚡ | Майотта 🇾🇹 #019 | GEM×TG×YT×GPT | 154ms"
-    type: ss
-    server: 185.176.204.18
-    port: 19999
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-    udp: true
-  - name: "Prihs Node 016 | BUNKER ⚡ | Швейцария 🇨🇭 #020 | GEM×TG×YT×GPT | 154ms"
+  - name: "Prihs Node 005 | BUNKER ⚡ | Швейцария 🇨🇭 #05 | YT×TG×GPT×GEM | 70ms"
     type: vless
     server: 23.166.88.229
     port: 52014
@@ -220,61 +135,40 @@ proxies:
       public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
-  - name: "Prihs Node 017 | BUNKER ⚡ | Майотта 🇾🇹 #021 | GEM×TG×YT×GPT | 157ms"
-    type: ss
-    server: 151.241.19.29
-    port: 19999
-    cipher: aes-256-gcm
-    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  - name: "Prihs Node 006 | BUNKER ⚡ | Швейцария 🇨🇭 #06 | YT×TG×GPT×GEM | 70ms"
+    type: vless
+    server: 186.190.215.47
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     udp: true
-  - name: "Prihs Node 018 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #022 | YT×GPT×TG×GEM | 160ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #022 | YT×GPT×TG×GEM | 160ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
+    tls: true
+    servername: cloudflare.com
+    client-fingerprint: random
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 007 | BUNKER ⚡ | Швейцария 🇨🇭 #07 | YT×TG×GPT×GEM | 71ms"
+    type: vless
+    server: 23.166.88.229
+    port: 52014
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     udp: true
-  - name: "Prihs Node 019 | BUNKER ⚡ | Майотта 🇾🇹 #023 | GEM×TG×YT×GPT | 160ms"
+    tls: true
+    servername: cloudflare.com
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 008 | BUNKER ⚡ | ОАЭ 🇦🇪 #08 | YT×TG×GPT×GEM | 71ms"
     type: ss
     server: 151.241.19.36
     port: 19999
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 020 | BUNKER ⚡ | Нидерланды 🇳🇱 #024 | GEM×TG×YT×GPT | 160ms"
-    type: vless
-    server: nl.alpheratzz.org
-    port: 8443
-    uuid: adef9c8a-7d40-45c6-86a5-83aa26990e25
-    udp: true
-    tls: true
-    servername: api-v2-6b128932.vmagnum.win
-    client-fingerprint: safari
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 021 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #025 | GEM×TG×YT×GPT | 160ms\",\"add\":\"23.162.152.127\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #025 | GEM×TG×YT×GPT | 160ms\",\"add\":\"23.162.152.127\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 022 | BUNKER ⚡ | Россия 🇷🇺 #026 | GPT×TG×GEM×YT | 160ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: edge
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 023 | BUNKER ⚡ | Швейцария 🇨🇭 #027 | GEM×TG×YT×GPT | 161ms"
+  - name: "Prihs Node 009 | BUNKER ⚡ | Швейцария 🇨🇭 #09 | YT×TG×GPT×GEM | 72ms"
     type: vless
     server: 23.166.88.229
     port: 52014
@@ -282,729 +176,26 @@ proxies:
     udp: true
     tls: true
     servername: cloudflare.com
-    client-fingerprint: edge
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 024 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #028 | YT×GPT×TG×GEM | 162ms\",\"add\":\"46.105.222.153\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #028 | YT×GPT×TG×GEM | 162ms\",\"add\":\"46.105.222.153\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 025 | BUNKER ⚡ | Россия 🇷🇺 #029 | GEM×TG×YT×GPT | 162ms"
-    type: vless
-    server: 46.149.68.20
-    port: 8457
-    uuid: fbcfc513-04da-40dc-ae87-c48466dd1d35
-    udp: true
-    tls: true
-    servername: ads.x5.ru
-    client-fingerprint: ios
-    reality-opts:
-      public-key: Z4c6jB-9KBN0U1mcLgP_bg5PuAG_wHF7Mw8dnZScSxA
-      short-id: 802d309a6102f126
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 026 | BUNKER ⚡ | Россия 🇷🇺 #030 | GPT×TG×GEM×YT | 162ms"
-    type: vless
-    server: 168.113.187.116
-    port: 443
-    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-    udp: true
-    tls: true
-    servername: files.vpvi.store
-    client-fingerprint: safari
-    alpn:
-      - http/1.1
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 027 | BUNKER ⚡ | Майотта 🇾🇹 #031 | GEM×TG×YT×GPT | 163ms"
-    type: vless
-    server: 178.104.236.189
-    port: 8455
-    uuid: 4e2534df-7edd-40a7-9da9-9e8eb80cd4e9
-    udp: true
-    tls: true
-    servername: ads.x5.ru
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: Z4c6jB-9KBN0U1mcLgP_bg5PuAG_wHF7Mw8dnZScSxA
-      short-id: 802d309a6102f126
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 028 | BUNKER ⚡ | Франция 🇫🇷 #032 | YT×GPT×TG×GEM | 165ms"
-    type: vless
-    server: 167.17.64.176
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
     client-fingerprint: random
     reality-opts:
       public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
-  - name: "Prihs Node 029 | BUNKER ⚡ | Россия 🇷🇺 #033 | GEM×TG×YT×GPT | 165ms"
-    type: vless
-    server: 46.149.68.20
-    port: 8457
-    uuid: fbcfc513-04da-40dc-ae87-c48466dd1d35
-    udp: true
-    tls: true
-    servername: ads.x5.ru
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: Z4c6jB-9KBN0U1mcLgP_bg5PuAG_wHF7Mw8dnZScSxA
-      short-id: 802d309a6102f126
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 030 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #034 | YT×GPT×TG×GEM | 166ms\",\"add\":\"46.105.222.155\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
+  - name: "Prihs Node 010 | BUNKER ⚡ | Швейцария 🇨🇭 #10 | YT×TG×GPT×GEM | 72ms"
     type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #034 | YT×GPT×TG×GEM | 166ms\",\"add\":\"46.105.222.155\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 031 | BUNKER ⚡ | Россия 🇷🇺 #035 | GEM×TG×YT×GPT | 167ms"
-    type: vless
-    server: 168.113.187.116
-    port: 443
-    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-    udp: true
-    tls: true
-    servername: files.vpvi.store
-    client-fingerprint: ios
-    alpn:
-      - http/1.1
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 032 | BUNKER ⚡ | Майотта 🇾🇹 #036 | GPT×TG×GEM×YT | 168ms"
-    type: vless
-    server: 138.124.86.230
-    port: 48115
-    uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    udp: true
-    tls: true
-    servername: 138-124-86-230.sslip.io
-    client-fingerprint: chrome
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 138-124-86-230-sslip-io
-  - name: "Prihs Node 033 | BUNKER ⚡ | Россия 🇷🇺 #037 | GPT×TG×GEM×YT | 169ms"
-    type: vless
-    server: 185.220.34.85
-    port: 443
-    uuid: b12f4515-d42a-44e8-a657-61aca6203cb9
-    udp: true
-    tls: true
-    servername: sub.seguroservice.ru
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: ZME21iVONFkrjqhTq-sq_rI6RTLdrRQyNeoLUKSH4FU
-      short-id: 0ec87f5575bcd41d
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 034 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #038 | GEM×TG×YT×GPT | 170ms\",\"add\":\"46.105.222.156\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #038 | GEM×TG×YT×GPT | 170ms\",\"add\":\"46.105.222.156\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 035 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #039 | YT×GPT×TG×GEM | 172ms\",\"add\":\"162.19.82.57\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Франция 🇫🇷 #039 | YT×GPT×TG×GEM | 172ms\",\"add\":\"162.19.82.57\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 036 | BUNKER ⚡ | Германия 🇩🇪 #040 | GEM×TG×YT×GPT | 172ms"
-    type: vless
-    server: 152.53.182.222
-    port: 8443
-    uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
-    udp: true
-    tls: true
-    servername: www.github.com
-    client-fingerprint: safari
-    reality-opts:
-      public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-      short-id: 10e6b484e4ec
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 037 | BUNKER ⚡ | Швейцария 🇨🇭 #042 | GEM×TG×YT×GPT | 174ms"
-    type: vless
-    server: 23.166.88.229
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 038 | BUNKER ⚡ | Россия 🇷🇺 #043 | GPT×TG×GEM×YT | 174ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 039 | BUNKER ⚡ | Майотта 🇾🇹 #044 | YT×GPT×TG×GEM | 175ms"
-    type: vless
-    server: brookhaven.moltex.click
-    port: 443
-    uuid: 6628ffb7-9def-41d0-827b-aced6bc5b074
-    udp: true
-    tls: true
-    servername: brookhaven.moltex.click
-    client-fingerprint: firefox
-    alpn:
-      - h2
-    network: grpc
-    grpc-opts:
-      grpc-service-name: glush.wifi.v1
-  - name: "Prihs Node 040 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Германия 🇩🇪 #045 | GEM×TG×YT×GPT | 175ms\",\"add\":\"193.108.117.61\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Германия 🇩🇪 #045 | GEM×TG×YT×GPT | 175ms\",\"add\":\"193.108.117.61\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 041 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Великобритания 🇬🇧 #046 | GEM×TG×YT×GPT | 175ms\",\"add\":\"149.7.16.228\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Великобритания 🇬🇧 #046 | GEM×TG×YT×GPT | 175ms\",\"add\":\"149.7.16.228\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 042 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #047 | YT×GPT×TG×GEM | 176ms\",\"add\":\"46.105.222.157\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #047 | YT×GPT×TG×GEM | 176ms\",\"add\":\"46.105.222.157\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 043 | BUNKER ⚡ | Германия 🇩🇪 #049 | GPT×TG×GEM×YT | 179ms"
-    type: vless
-    server: 4f008dg.pl9.nodegate.club
-    port: 443
-    uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-    udp: true
-    tls: true
-    servername: 4f008dg.pl9.nodegate.club
-    client-fingerprint: ios
-    reality-opts:
-      public-key: k-gJmF2YZMvHT0BEhPwFwfggKar4SVwmven3j6PthEo
-      short-id: 5a315c38f545398e
-    network: grpc
-    grpc-opts:
-      grpc-service-name: c93d46252fef
-  - name: "Prihs Node 044 | BUNKER ⚡ | Германия 🇩🇪 #050 | YT×GPT×TG×GEM | 180ms"
-    type: vless
-    server: 178.104.236.189
-    port: 8455
-    uuid: d321f7ae-eb2d-493e-b8fe-0d72bf37a326
-    udp: true
-    tls: true
-    servername: ads.x5.ru
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: Z4c6jB-9KBN0U1mcLgP_bg5PuAG_wHF7Mw8dnZScSxA
-      short-id: 802d309a6102f126
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 045 | BUNKER ⚡ | Швейцария 🇨🇭 #051 | GEM×TG×YT×GPT | 180ms"
-    type: vless
-    server: 138.124.86.230
-    port: 48115
-    uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    udp: true
-    tls: true
-    servername: 138-124-86-230.sslip.io
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 138-124-86-230-sslip-io
-  - name: "Prihs Node 046 | BUNKER ⚡ | Россия 🇷🇺 #052 | GEM×TG×YT×GPT | 181ms"
-    type: vless
-    server: 168.113.187.116
-    port: 443
-    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-    udp: true
-    tls: true
-    servername: files.vpvi.store
-    client-fingerprint: chrome
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 047 | BUNKER ⚡ | Германия 🇩🇪 #053 | GEM×TG×YT×GPT | 183ms"
-    type: vless
-    server: 91.107.188.129
-    port: 2083
-    uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-    udp: true
-    tls: true
-    servername: site.check-looks.space
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: site.check-looks.space
-  - name: "Prihs Node 048 | BUNKER ⚡ | Россия 🇷🇺 #054 | GPT×TG×GEM×YT | 186ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 049 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Германия 🇩🇪 #056 | GEM×TG×YT×GPT | 189ms\",\"add\":\"193.108.117.61\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Германия 🇩🇪 #056 | GEM×TG×YT×GPT | 189ms\",\"add\":\"193.108.117.61\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 050 | BUNKER ⚡ | Германия 🇩🇪 #057 | GEM×TG×YT×GPT | 192ms"
-    type: vless
-    server: 152.53.182.222
-    port: 8443
-    uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
-    udp: true
-    tls: true
-    servername: www.github.com
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-      short-id: 10e6b484e4ec
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 051 | BUNKER ⚡ | Финляндия 🇫🇮 #058 | GPT×TG×GEM×YT | 192ms"
-    type: vless
-    server: 164.5.225.144
-    port: 443
-    uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-    udp: true
-    tls: true
-    servername: a5f590g.nl9.hopnode.icu
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: i0A81XRStMnrZuE2frvHBdcH8r8fDlOdQdWnr8qNAHQ
-      short-id: fc8e5fe34703dbb7
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 929bd1552ca3
-  - name: "Prihs Node 052 | BUNKER ⚡ | Майотта 🇾🇹 #059 | GEM×TG×YT×GPT | 193ms"
-    type: vless
-    server: 177.3.219.101
-    port: 443
-    uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-    udp: true
-    tls: true
-    servername: 177-3-219-101.sslip.io
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: bjwQx4aCvT8GP033WBFfZbjoABl4mTi5J9hIZS9lV0I
-      short-id: 3275d5c8bbc36d9a
-    network: grpc
-    grpc-opts:
-      grpc-service-name: grpc
-  - name: "Prihs Node 053 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #060 | YT×GPT×TG×GEM | 194ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #060 | YT×GPT×TG×GEM | 194ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 054 | BUNKER ⚡ | Россия 🇷🇺 #061 | GPT×TG×GEM×YT | 194ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: random
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 055 | BUNKER ⚡ | Россия 🇷🇺 #062 | GPT×TG×GEM×YT | 194ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: random
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 056 | BUNKER ⚡ | Россия 🇷🇺 #063 | GPT×TG×GEM×YT | 196ms"
-    type: vless
-    server: 72.56.243.30
-    port: 25566
-    uuid: ab1cd3b1-db08-4088-9a1a-c4de97a62789
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: random
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 057 | BUNKER ⚡ | Россия 🇷🇺 #064 | GPT×TG×GEM×YT | 197ms"
-    type: vless
-    server: baza221.wba-pn.ru
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: firefox
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 058 | BUNKER ⚡ | Россия 🇷🇺 #065 | GEM×GPT×YT×TG | 197ms"
-    type: vless
-    server: 168.113.187.116
-    port: 443
-    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-    udp: true
-    tls: true
-    servername: files.vpvi.store
-    client-fingerprint: firefox
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 059 | BUNKER ⚡ | Майотта 🇾🇹 #066 | YT×GPT×TG×GEM | 199ms"
-    type: vless
-    server: 48.103.230.97
-    port: 443
-    uuid: 618f55cd-951d-411e-aa0f-ef8adc64930b
-    udp: true
-    tls: true
-    servername: f660d0t.pl11.hopnode.icu
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: 2IMVHcjYyFCNk0mtww3is-f99FnNDy-v4T5texukaDQ
-      short-id: c9db9501e01bf700
-  - name: "Prihs Node 060 | BUNKER ⚡ | Великобритания 🇬🇧 #067 | YT×GPT×TG×GEM | 199ms"
-    type: vless
-    server: 82.39.171.12
-    port: 443
-    uuid: d65cc14c-f53f-4fe2-b262-97856601319c
-    udp: true
-    tls: true
-    servername: yahoo.com
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-      short-id: c39cc7310a
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 061 | BUNKER ⚡ | Швейцария 🇨🇭 #068 | GEM×TG×YT×GPT | 199ms"
-    type: vless
-    server: 23.166.88.229
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 062 | BUNKER ⚡ | Майотта 🇾🇹 #069 | YT×GPT×TG×GEM | 203ms"
-    type: trojan
-    server: 78.17.171.140
-    port: 2053
-    password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
-    udp: true
-    sni: ra-p1.victorycloud.ru
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /2fc2ec03a65d451dffa4592d68c43a29?
-      headers:
-        Host: ra-p1.victorycloud.ru
-  - name: "Prihs Node 063 | BUNKER ⚡ | Майотта 🇾🇹 #070 | GPT×TG×GEM×YT | 203ms"
-    type: vless
-    server: 138.124.86.230
-    port: 48115
-    uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    udp: true
-    tls: true
-    servername: 138-124-86-230.sslip.io
-    client-fingerprint: safari
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 138-124-86-230-sslip-io
-  - name: "Prihs Node 064 | BUNKER ⚡ | Майотта 🇾🇹 #071 | GEM×TG×YT×GPT | 205ms"
-    type: vless
-    server: 035677g.es2.hopnode.icu
-    port: 443
-    uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-    udp: true
-    tls: true
-    servername: 035677g.es2.hopnode.icu
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: oPz8AWPIEHou9NjoZJhQRNLTwqOSronH0BxdUHqXlVU
-      short-id: a682bd9b1dc20feb
-    network: grpc
-    grpc-opts:
-      grpc-service-name: fd7b2ebfdde7
-  - name: "Prihs Node 065 | BUNKER ⚡ | Ирландия 🇮🇪 #072 | GEM×TG×YT×GPT | 206ms"
-    type: ss
-    server: 34.244.173.48
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-    udp: true
-  - name: "Prihs Node 066 | BUNKER ⚡ | Майотта 🇾🇹 #074 | YT×GPT×TG×GEM | 207ms"
-    type: vless
-    server: 195.226.89.7
-    port: 443
-    uuid: 75cf3abc-2b5a-446b-aee5-7a9c1651bfbd
-    udp: true
-    tls: true
-    servername: a8kvdfh1e6.eu3.flow.gripe
-    network: ws
-    ws-opts:
-      path: /DWIoio39dskd03dsj93f
-      headers:
-        Host: a8kvdfh1e6.eu3.flow.gripe
-  - name: "Prihs Node 067 | BUNKER ⚡ | Польша 🇵🇱 #075 | GEM×TG×YT×GPT | 208ms"
-    type: trojan
-    server: 78.17.171.140
-    port: 2053
-    password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
-    udp: true
-    sni: ra-p1.victorycloud.ru
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /2fc2ec03a65d451dffa4592d68c43a29
-      headers:
-        Host: ra-p1.victorycloud.ru
-  - name: "Prihs Node 068 | BUNKER ⚡ | Великобритания 🇬🇧 #076 | GPT×TG×GEM×YT | 209ms"
-    type: ss
-    server: 198.244.202.215
+    server: 23.166.88.189
     port: 19999
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 069 | BUNKER ⚡ | Нидерланды 🇳🇱 #077 | GPT×TG×GEM×YT | 209ms"
-    type: vless
-    server: 48.103.230.97
-    port: 443
-    uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-    udp: true
-    tls: true
-    servername: b1fca7g.pl11.hopnode.icu
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: IbrCHP5QoxtZUsiQ52wbZ2HRJqDLD5WErUHSFzCNWAQ
-      short-id: 761e084bfa7e0c78
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 9de69a52a650
-  - name: "Prihs Node 070 | BUNKER ⚡ | Майотта 🇾🇹 #078 | GPT×TG×GEM×YT | 210ms"
-    type: vless
-    server: 148.135.208.211
-    port: 24471
-    uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-    udp: true
-    tls: true
-    servername: golubka-kzn.ru
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: _Dw5-iVhzv4hG9nVX530fvVuGUbYnZD1U9s17CJoqio
-      short-id: a8a92bcc6870ff9d
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 071 | BUNKER ⚡ | Россия 🇷🇺 #079 | GPT×TG×GEM×YT | 211ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: ios
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 072 | BUNKER ⚡ | Ирландия 🇮🇪 #080 | GEM×TG×YT×GPT | 212ms"
+  - name: "Prihs Node 011 | BUNKER ⚡ | Германия 🇩🇪 #11 | YT×TG×GPT×GEM | 73ms"
     type: ss
-    server: 34.242.236.69
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
+    server: 185.176.204.18
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 073 | BUNKER ⚡ | Нидерланды 🇳🇱 #081 | GPT×TG×GEM×YT | 213ms"
-    type: vless
-    server: 193.3.189.14
-    port: 443
-    uuid: 891f0db1-7a8c-40b5-9c47-39f540e12c64
-    udp: true
-    tls: true
-    servername: ea3933t.fi1.h1clayd.click
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: WAUjpahuVwoBV0yxsKiEUQZC5lm5IGAm7DwRMAo6ogY
-      short-id: 8bb8b79f1b956c75
-  - name: "Prihs Node 074 | BUNKER ⚡ | Нидерланды 🇳🇱 #082 | YT×GPT×TG×GEM | 214ms"
-    type: vless
-    server: 150.251.143.236
-    port: 2223
-    uuid: a6730fb5-a88f-4e9d-992d-e11d19c370d9
-    udp: true
-    tls: true
-    servername: oxaeprivett.ru
-    client-fingerprint: randomized
-    reality-opts:
-      public-key: a2TOFpteTaek1Dmp8YobdJa9bvQa0hABN7uOSwejnSU
-      short-id: 61cd5e57d0089e02
-    network: grpc
-    grpc-opts:
-      grpc-service-name: grpc-telemetry
-  - name: "Prihs Node 075 | BUNKER ⚡ | Майотта 🇾🇹 #083 | GEM×TG×YT×GPT | 215ms"
-    type: vless
-    server: 31.59.169.173
-    port: 443
-    uuid: 400a9bd2-6399-46c6-9f53-8cb8ffb2ba81
-    udp: true
-    tls: true
-    servername: 31-59-169-173.sslip.io
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: QVq6xjHAVdgdRojPFArpW13c1wnAm_GevlFzZPXCuz8
-      short-id: f3893dce87b95694
-    network: grpc
-    grpc-opts:
-      grpc-service-name: grpc
-  - name: "Prihs Node 076 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #084 | YT×GPT×TG×GEM | 220ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #084 | YT×GPT×TG×GEM | 220ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 077 | BUNKER ⚡ | Тувалу 🇹🇻 #085 | GPT×TG×GEM×YT | 221ms"
-    type: vless
-    server: web.belka.tv
-    port: 443
-    uuid: 721a4f21-c72f-4bf4-b2db-c2b35756a98b
-    udp: true
-    tls: true
-    servername: web.belka.tv
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: D0VJmmIifi3bUyMzYYNwEU0X28N4JK-jDAmCCf8hZEo
-      short-id: 26e2b503fada0e3a
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 078 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Швейцария 🇨🇭 #086 | YT×GPT×TG×GEM | 222ms\",\"add\":\"186.190.215.4\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Швейцария 🇨🇭 #086 | YT×GPT×TG×GEM | 222ms\",\"add\":\"186.190.215.4\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 079 | BUNKER ⚡ | Финляндия 🇫🇮 #087 | GEM×TG×YT×GPT | 222ms"
-    type: vless
-    server: 164.5.225.105
-    port: 443
-    uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-    udp: true
-    tls: true
-    servername: 035677g.es10.nodegate.club
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: oPz8AWPIEHou9NjoZJhQRNLTwqOSronH0BxdUHqXlVU
-      short-id: a682bd9b1dc20feb
-    network: grpc
-    grpc-opts:
-      grpc-service-name: fd7b2ebfdde7
-  - name: "Prihs Node 080 | BUNKER ⚡ | Германия 🇩🇪 #088 | GEM×TG×YT×GPT | 225ms"
-    type: ss
-    server: 8.211.57.14
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-    udp: true
-  - name: "Prihs Node 081 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #089 | YT×GPT×TG×GEM | 226ms\",\"add\":\"46.105.222.153\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #089 | YT×GPT×TG×GEM | 226ms\",\"add\":\"46.105.222.153\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 082 | BUNKER ⚡ | Великобритания 🇬🇧 #090 | GEM×TG×YT×GPT | 228ms"
-    type: ss
-    server: 18.175.119.32
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-    udp: true
-  - name: "Prihs Node 083 | BUNKER ⚡ | Германия 🇩🇪 #091 | YT×GPT×TG×GEM | 230ms"
-    type: vless
-    server: 4f008dg.pl9.nodegate.club
-    port: 443
-    uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-    udp: true
-    tls: true
-    servername: 4f008dg.pl9.nodegate.club
-    client-fingerprint: edge
-    reality-opts:
-      public-key: k-gJmF2YZMvHT0BEhPwFwfggKar4SVwmven3j6PthEo
-      short-id: 5a315c38f545398e
-    network: grpc
-    grpc-opts:
-      grpc-service-name: c93d46252fef
-  - name: "Prihs Node 084 | BUNKER ⚡ | Польша 🇵🇱 #092 | GPT×TG×GEM×YT | 233ms"
-    type: trojan
-    server: 151.115.101.137
-    port: 443
-    password: y7crJUuoHQHxwuAbhPwAEcM8J_A4VG0s
-    udp: true
-    sni: static.24ip.me
-  - name: "Prihs Node 085 | BUNKER ⚡ | Ирландия 🇮🇪 #093 | GPT×TG×GEM×YT | 234ms"
-    type: ss
-    server: 54.247.232.41
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-    udp: true
-  - name: "Prihs Node 086 | BUNKER ⚡ | Великобритания 🇬🇧 #094 | GEM×TG×YT×GPT | 236ms"
-    type: ss
-    server: 3.8.215.242
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-    udp: true
-  - name: "Prihs Node 087 | BUNKER ⚡ | Швейцария 🇨🇭 #095 | YT×GPT×TG×GEM | 238ms"
+  - name: "Prihs Node 012 | BUNKER ⚡ | Швейцария 🇨🇭 #12 | YT×TG×GPT×GEM | 73ms"
     type: vless
     server: 23.166.88.229
     port: 52014
@@ -1017,294 +208,14 @@ proxies:
       public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
-  - name: "Prihs Node 088 | BUNKER ⚡ | Россия 🇷🇺 #097 | GPT×TG×GEM×YT | 239ms"
-    type: vless
-    server: baza221.wba-pn.ru
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 089 | BUNKER ⚡ | Швейцария 🇨🇭 #098 | YT×GPT×TG×GEM | 241ms"
-    type: vless
-    server: 138.124.86.230
-    port: 48115
-    uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    udp: true
-    tls: true
-    servername: 138-124-86-230.sslip.io
-    client-fingerprint: ios
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 138-124-86-230-sslip-io
-  - name: "Prihs Node 090 | BUNKER ⚡ | США 🇺🇸 #100 | GPT×TG×GEM×YT | 241ms"
-    type: vless
-    server: 13.143.137.15
-    port: 31001
-    uuid: 400a220c-4092-4a6c-96e5-55d63d88eb67
-    udp: true
-    tls: true
-    servername: a7e9803d2255.j.cloudfront.hls.ttvnw.net
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: 2gPjlDKHzQ8r5bfg_m7ekyEOfyh16WxD21-1GZYISXc
-      short-id: 5bc6cbb663c9561d
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 091 | BUNKER ⚡ | Великобритания 🇬🇧 #101 | GPT×TG×GEM×YT | 241ms"
+  - name: "Prihs Node 013 | BUNKER ⚡ | Швейцария 🇨🇭 #13 | YT×TG×GPT×GEM | 75ms"
     type: ss
-    server: 3.8.154.124
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-    udp: true
-  - name: "Prihs Node 092 | BUNKER ⚡ | Германия 🇩🇪 #102 | GEM×TG×YT×GPT | 246ms"
-    type: vless
-    server: 169.40.42.90
-    port: 443
-    uuid: d65cc14c-f53f-4fe2-b262-97856601319c
-    udp: true
-    tls: true
-    servername: yahoo.com
-    client-fingerprint: qq
-    reality-opts:
-      public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-      short-id: c39cc7310a
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 093 | BUNKER ⚡ | Россия 🇷🇺 #103 | YT×GPT×TG×GEM | 248ms"
-    type: vless
-    server: 109.120.188.1
-    port: 443
-    uuid: a7970b8b-800b-45b6-8533-0ba6c37bd18b
-    udp: true
-    tls: true
-    servername: at.staticedge.cloud
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: JM8Yc80VaRtp7xBiNEsaJJeG4R_rR0o2SE6fHt36sW4
-      short-id: 3019a6f3ed332ef1
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 094 | BUNKER ⚡ | Россия 🇷🇺 #104 | GEM×TG×YT×GPT | 248ms"
-    type: vless
-    server: 72.56.243.30
-    port: 25566
-    uuid: ab1cd3b1-db08-4088-9a1a-c4de97a62789
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 095 | BUNKER ⚡ | Майотта 🇾🇹 #105 | GEM×TG×YT×GPT | 250ms"
-    type: vless
-    server: 148.113.196.75
-    port: 8443
-    uuid: 08f96221-9b7b-4e6f-8ffe-aee8b9c9b504
-    udp: true
-    tls: true
-    servername: ov-canada1.09vpn.com
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /vless/
-      headers:
-        Host: ov-canada1.09vpn.com
-  - name: "Prihs Node 096 | BUNKER ⚡ | Польша 🇵🇱 #106 | GPT×TG×GEM×YT | 252ms"
-    type: vless
-    server: 187.52.45.179
-    port: 34812
-    uuid: a449d403-11e5-4378-a215-b9b3c1c4e21d
-    udp: true
-    tls: true
-    servername: cz2.jetstoreapp.ru
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
-      short-id: 8643513c64b7f35e
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7acacc2cc9d3
-  - name: "Prihs Node 097 | BUNKER ⚡ | Германия 🇩🇪 #108 | YT×GPT×TG×GEM | 256ms"
-    type: vless
-    server: 152.53.182.222
-    port: 8443
-    uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
-    udp: true
-    tls: true
-    servername: www.github.com
-    client-fingerprint: edge
-    reality-opts:
-      public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-      short-id: 10e6b484e4ec
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 098 | BUNKER ⚡ | Ирландия 🇮🇪 #109 | GEM×GPT×YT×TG | 256ms"
-    type: ss
-    server: 3.252.166.204
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-    udp: true
-  - name: "Prihs Node 099 | BUNKER ⚡ | Майотта 🇾🇹 #110 | YT×GPT×TG×GEM | 257ms"
-    type: ss
-    server: 47.91.91.123
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-    udp: true
-  - name: "Prihs Node 100 | BUNKER ⚡ | Россия 🇷🇺 #111 | GPT×TG×GEM×YT | 258ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 2053
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-  - name: "Prihs Node 101 | BUNKER ⚡ | Россия 🇷🇺 #112 | GEM×TG×YT×GPT | 259ms"
-    type: vless
-    server: 72.56.243.30
-    port: 25566
-    uuid: ab1cd3b1-db08-4088-9a1a-c4de97a62789
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: edge
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 102 | BUNKER ⚡ | Россия 🇷🇺 #113 | GPT×TG×GEM×YT | 260ms"
-    type: vless
-    server: 72.56.243.30
-    port: 25566
-    uuid: ab1cd3b1-db08-4088-9a1a-c4de97a62789
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: ios
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 103 | BUNKER ⚡ | Россия 🇷🇺 #114 | GEM×TG×YT×GPT | 261ms"
-    type: vless
-    server: 72.56.243.30
-    port: 25566
-    uuid: d0b49e09-bcc1-4536-8940-25ed01d9e8de
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 104 | BUNKER ⚡ | Майотта 🇾🇹 #115 | GPT×TG×GEM×YT | 263ms"
-    type: ss
-    server: 15.204.247.244
-    port: 4444
+    server: 23.166.88.127
+    port: 19999
     cipher: aes-256-gcm
-    password: pKEW8JPByTVTLtM
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 105 | BUNKER ⚡ | Россия 🇷🇺 #116 | GPT×TG×GEM×YT | 263ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 2095
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-    client-fingerprint: ios
-    alpn:
-      - h2
-  - name: "Prihs Node 106 | BUNKER ⚡ | Россия 🇷🇺 #117 | GPT×TG×GEM×YT | 264ms"
-    type: vless
-    server: 37.252.23.227
-    port: 25566
-    uuid: 2aba0cf4-29b1-4fd4-857e-741c288cb706
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 107 | BUNKER ⚡ | Ирландия 🇮🇪 #118 | GPT×TG×GEM×YT | 266ms"
-    type: ss
-    server: 34.245.79.222
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: 0F8GhH/jD27Oi+faV0xw4cNcv7VVSaXr5ZWdUxEePhE=
-    udp: true
-  - name: "Prihs Node 108 | BUNKER ⚡ | Великобритания 🇬🇧 #119 | GPT×TG×GEM×YT | 266ms"
-    type: ss
-    server: 18.132.194.203
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-    udp: true
-  - name: "Prihs Node 109 | BUNKER ⚡ | Швейцария 🇨🇭 #120 | GPT×TG×GEM×YT | 267ms"
-    type: vless
-    server: 138.124.86.230
-    port: 48115
-    uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-    udp: true
-    tls: true
-    servername: 138-124-86-230.sslip.io
-    client-fingerprint: firefox
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 138-124-86-230-sslip-io
-  - name: "Prihs Node 110 | BUNKER ⚡ | США 🇺🇸 #121 | GEM×TG×YT×GPT | 269ms"
-    type: vless
-    server: 104.24.9.103
-    port: 2083
-    uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-    udp: true
-    tls: true
-    servername: site.check-looks.space
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: site.check-looks.space
-  - name: "Prihs Node 111 | BUNKER ⚡ | Майотта 🇾🇹 #122 | GEM×GPT×YT×TG | 270ms"
-    type: ss
-    server: 107.151.141.97
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
-    udp: true
-  - name: "Prihs Node 112 | BUNKER ⚡ | Майотта 🇾🇹 #123 | GEM×TG×YT×GPT | 271ms"
-    type: ss
-    server: 216.172.144.199
-    port: 40643
-    cipher: chacha20-ietf-poly1305
-    password: Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c
-    udp: true
-  - name: "Prihs Node 113 | BUNKER ⚡ | Нидерланды 🇳🇱 #124 | GEM×TG×YT×GPT | 272ms"
-    type: vless
-    server: 9.247.54.228
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 717252g.nl8.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 114 | BUNKER ⚡ | Швейцария 🇨🇭 #125 | GPT×TG×GEM×YT | 274ms"
+  - name: "Prihs Node 014 | BUNKER ⚡ | Швейцария 🇨🇭 #14 | YT×TG×GPT×GEM | 75ms"
     type: vless
     server: 186.190.215.47
     port: 52014
@@ -1312,19 +223,19 @@ proxies:
     udp: true
     tls: true
     servername: cloudflare.com
-    client-fingerprint: random
+    client-fingerprint: firefox
     reality-opts:
       public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
-  - name: "Prihs Node 115 | BUNKER ⚡ | Германия 🇩🇪 #126 | YT×GPT×TG×GEM | 275ms"
+  - name: "Prihs Node 015 | BUNKER ⚡ | Швейцария 🇨🇭 #15 | YT×TG×GPT×GEM | 76ms"
     type: ss
-    server: 107.151.141.229
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
+    server: 186.190.215.251
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 116 | BUNKER ⚡ | Швейцария 🇨🇭 #127 | GEM×GPT×YT×TG | 281ms"
+  - name: "Prihs Node 016 | BUNKER ⚡ | Швейцария 🇨🇭 #16 | YT×TG×GPT×GEM | 76ms"
     type: vless
     server: 23.166.88.229
     port: 52014
@@ -1332,743 +243,324 @@ proxies:
     udp: true
     tls: true
     servername: cloudflare.com
-    client-fingerprint: random
+    client-fingerprint: chrome
     reality-opts:
       public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
-  - name: "Prihs Node 117 | BUNKER ⚡ | Россия 🇷🇺 #128 | GPT×TG×GEM×YT | 283ms"
-    type: vless
-    server: 37.252.23.227
-    port: 25566
-    uuid: 0bbc360d-0fb5-431d-9fc1-98184ebba8c1
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 118 | BUNKER ⚡ | Майотта 🇾🇹 #129 | GEM×GPT×YT×TG | 284ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 2095
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-    alpn:
-      - h2
-  - name: "Prihs Node 119 | BUNKER ⚡ | Россия 🇷🇺 #130 | GPT×TG×GEM×YT | 286ms"
-    type: vless
-    server: 5.23.53.44
-    port: 443
-    uuid: 62713f49-9138-410b-b249-7a53c843c5d2
-    udp: true
-    tls: true
-    servername: baza221.wba-pn.ru
-    client-fingerprint: safari
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: baza221.wba-pn.ru
-  - name: "Prihs Node 120 | BUNKER ⚡ | США 🇺🇸 #131 | GPT×TG×GEM×YT | 287ms"
+  - name: "Prihs Node 017 | BUNKER ⚡ | Франция 🇫🇷 #17 | YT×TG×GPT×GEM | 76ms"
     type: ss
-    server: 135.148.42.13
-    port: 8388
+    server: 23.162.152.22
+    port: 19999
     cipher: aes-256-gcm
-    password: itzvpn@321
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 121 | BUNKER ⚡ | Майотта 🇾🇹 #132 | GEM×GPT×YT×TG | 288ms"
+  - name: "Prihs Node 018 | BUNKER ⚡ | Франция 🇫🇷 #18 | YT×TG×GPT×GEM | 77ms"
     type: ss
-    server: 51.222.136.236
-    port: 8882
+    server: 167.17.64.27
+    port: 19999
     cipher: aes-256-gcm
-    password: kDWvXYZoTBcGkC4
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 122 | BUNKER ⚡ | Германия 🇩🇪 #133 | YT×GPT×TG×GEM | 289ms"
-    type: vless
-    server: 152.53.182.222
-    port: 8443
-    uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
+  - name: "Prihs Node 019 | BUNKER ⚡ | Италия 🇮🇹 #19 | YT×TG×GPT×GEM | 78ms"
+    type: ss
+    server: 202.50.253.81
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-    tls: true
-    servername: www.github.com
-    client-fingerprint: random
-    reality-opts:
-      public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-      short-id: 10e6b484e4ec
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 123 | BUNKER ⚡ | Майотта 🇾🇹 #134 | YT×GPT×TG×GEM | 294ms"
+  - name: "Prihs Node 020 | BUNKER ⚡ | Франция 🇫🇷 #20 | YT×TG×GPT×GEM | 78ms"
     type: ss
     server: 167.17.64.22
     port: 19999
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 124 | BUNKER ⚡ | Израиль 🇮🇱 #135 | GEM×GPT×YT×TG | 295ms"
-    type: vless
-    server: 170.168.12.18
-    port: 8443
-    uuid: cc84e386-b814-4cc8-bef1-a0732da9a6b3
-    udp: true
-    tls: true
-    servername: betmenvpn.store
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: 6KaiI5it7aCo_e2Be495vchptwRKXsRy9FnNr8uRlAg
-      short-id: 583da7ff2ec7efa9
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 125 | BUNKER ⚡ | Сейшелы 🇸🇨 #136 | GEM×GPT×YT×TG | 295ms"
-    type: vless
-    server: 196.242.10.64
-    port: 443
-    uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-    udp: true
-    tls: true
-    servername: 00a70eg.il1.safetunn.shop
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: 9tLNjaDv04IT7lzxxv9GmHY8TZy1OdZ1IYJKGJcI7xI
-      short-id: 93dc5bd3c245edc3
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 6b8f273de0a8
-  - name: "Prihs Node 126 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Великобритания 🇬🇧 #137 | YT×GPT×TG×GEM | 297ms\",\"add\":\"142.202.51.42\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
+  - name: "Prihs Node 021 | BUNKER ⚡ | Великобритания 🇬🇧 #21 | YT×TG×GPT×GEM | 78ms"
     type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Великобритания 🇬🇧 #137 | YT×GPT×TG×GEM | 297ms\",\"add\":\"142.202.51.42\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 127 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #138 | YT×GPT×TG×GEM | 297ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #138 | YT×GPT×TG×GEM | 297ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 128 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Великобритания 🇬🇧 #139 | YT×GPT×TG×GEM | 298ms\",\"add\":\"149.7.16.228\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Великобритания 🇬🇧 #139 | YT×GPT×TG×GEM | 298ms\",\"add\":\"149.7.16.228\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 129 | BUNKER ⚡ | Нидерланды 🇳🇱 #140 | GEM×TG×YT×GPT | 301ms"
-    type: vless
-    server: 164.37.224.230
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
-    client-fingerprint: edge
-    reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 130 | BUNKER ⚡ | Россия 🇷🇺 #141 | GEM×TG×YT×GPT | 301ms"
-    type: vless
-    server: 72.56.243.30
-    port: 25566
-    uuid: ab1cd3b1-db08-4088-9a1a-c4de97a62789
-    udp: true
-    tls: true
-    servername: kookas.fi
-    client-fingerprint: safari
-    reality-opts:
-      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
-      short-id: 43dcff53849b81e6
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 131 | BUNKER ⚡ | Франция 🇫🇷 #142 | YT×GPT×TG×GEM | 302ms"
-    type: vless
-    server: 167.17.64.176
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: safari
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 132 | BUNKER ⚡ | Майотта 🇾🇹 #143 | GEM×TG×YT×GPT | 303ms"
-    type: ss
-    server: 89.127.3.124
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
-    udp: true
-  - name: "Prihs Node 133 | BUNKER ⚡ | США 🇺🇸 #144 | GPT×TG×GEM×YT | 307ms"
-    type: vless
-    server: 13.143.137.15
-    port: 31001
-    uuid: 400a220c-4092-4a6c-96e5-55d63d88eb67
-    udp: true
-    tls: true
-    servername: a7e9803d2255.j.cloudfront.hls.ttvnw.net
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: 2gPjlDKHzQ8r5bfg_m7ekyEOfyh16WxD21-1GZYISXc
-      short-id: 5bc6cbb663c9561d
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 134 | BUNKER ⚡ | Россия 🇷🇺 #145 | GEM×TG×YT×GPT | 310ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 8443
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-  - name: "Prihs Node 135 | BUNKER ⚡ | Майотта 🇾🇹 #146 | YT×GPT×TG×GEM | 312ms"
-    type: ss
-    server: 38.114.120.221
+    server: 82.110.60.9
     port: 19999
     cipher: aes-256-gcm
     password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 136 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #148 | YT×GPT×TG×GEM | 313ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
+  - name: "Prihs Node 022 | BUNKER ⚡ | ОАЭ 🇦🇪 #22 | YT×TG×GPT×GEM | 79ms"
     type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Нидерланды 🇳🇱 #148 | YT×GPT×TG×GEM | 313ms\",\"add\":\"188.166.81.135\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
+    server: 151.241.19.29
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
     udp: true
-  - name: "Prihs Node 137 | BUNKER ⚡ | Франция 🇫🇷 #149 | YT×GPT×TG×GEM | 313ms"
+  - name: "Prihs Node 023 | BUNKER ⚡ | Швейцария 🇨🇭 #23 | YT×TG×GPT×GEM | 80ms"
     type: vless
-    server: 172.99.189.133
+    server: 23.166.88.229
     port: 52014
     uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     udp: true
     tls: true
     servername: cloudflare.com
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 138 | BUNKER ⚡ | Майотта 🇾🇹 #150 | GEM×GPT×YT×TG | 319ms"
-    type: vless
-    server: 195.206.235.74
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 139 | BUNKER ⚡ | США 🇺🇸 #151 | GPT×TG×GEM×YT | 320ms"
-    type: ss
-    server: 40.160.86.43
-    port: 8388
-    cipher: aes-256-gcm
-    password: itzvpn@321
-    udp: true
-  - name: "Prihs Node 140 | BUNKER ⚡ | Великобритания 🇬🇧 #153 | GPT×TG×GEM×YT | 321ms"
-    type: vless
-    server: 138.124.125.193
-    port: 10444
-    uuid: e57ce64d-5a1a-4a90-96df-9e1bd3ad26e4
-    udp: true
-    tls: true
-    servername: ads.x5.ru
     client-fingerprint: edge
     reality-opts:
-      public-key: 0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo
-      short-id: 8debcf36f1cc69ff
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 141 | BUNKER ⚡ | Гонконг 🇭🇰 #155 | GPT×TG×GEM×YT | 324ms"
-    type: vless
-    server: 103.238.227.211
-    port: 21004
-    uuid: 52d2187c-34e1-40fd-a6f5-0a74ff7d3e9a
-    udp: true
-    tls: true
-    servername: www.cloudflare.com
-    client-fingerprint: random
-    reality-opts:
-      public-key: EXU8eOS1kf_ROqC68NO-zbzRFGx7U5zE6WvjxRzYeTo
-      short-id: 2f34703f16523c80
-  - name: "Prihs Node 142 | BUNKER ⚡ | Нидерланды 🇳🇱 #156 | GPT×TG×GEM×YT | 325ms"
-    type: vless
-    server: 164.37.224.245
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 143 | BUNKER ⚡ | Россия 🇷🇺 #157 | YT×GPT×TG×GEM | 326ms"
-    type: vless
-    server: 168.113.187.116
-    port: 443
-    uuid: ecf65acd-ea72-0002-be5f-cd23afb2722f
-    udp: true
-    tls: true
-    servername: files.vpvi.store
-    client-fingerprint: chrome
-    alpn:
-      - http/1.1
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 144 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #158 | YT×GPT×TG×GEM | 327ms\",\"add\":\"23.162.152.127\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #158 | YT×GPT×TG×GEM | 327ms\",\"add\":\"23.162.152.127\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\":\"xmfhlpy.com\",\"fp\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 145 | {\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #159 | YT×GPT×TG×GEM | 333ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    type: ss
-    server: "{\"v\":\"2\",\"ps\":\"BUNKER ⚡ | Майотта 🇾🇹 #159 | YT×GPT×TG×GEM | 333ms\",\"add\":\"209.38.42.238\",\"port\":\"1270\",\"id\":\"5c040f1d-45db-43bd-8d46-e4950e433735\",\"aid\":\"0\",\"scy\":\"auto\",\"net\":\"tcp\",\"type\":\"none\",\"host\":\"\",\"path\":\"\",\"tls\":\"tls\",\"sni\""
-    port: 443
-    cipher: ""
-    password: ""
-    udp: true
-  - name: "Prihs Node 146 | BUNKER ⚡ | Майотта 🇾🇹 #162 | GPT×TG×GEM×YT | 336ms"
-    type: vless
-    server: 164.37.224.238
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
-    client-fingerprint: ios
-    reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 147 | BUNKER ⚡ | Нидерланды 🇳🇱 #163 | GPT×TG×GEM×YT | 337ms"
-    type: vless
-    server: 201.8.64.253
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 717252g.nl8.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 148 | BUNKER ⚡ | Нидерланды 🇳🇱 #164 | GPT×TG×GEM×YT | 338ms"
-    type: vless
-    server: 195.206.235.74
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 149 | BUNKER ⚡ | Майотта 🇾🇹 #165 | GPT×TG×GEM×YT | 339ms"
-    type: vless
-    server: 37.18.15.127
-    port: 444
-    uuid: 7dd69047-047e-422e-a2ba-ed773c34fd1a
-    udp: true
-    tls: true
-    servername: passport.yandex.ru
-    client-fingerprint: random
-    reality-opts:
-      public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
-    network: grpc
-    grpc-opts:
-      grpc-service-name: grpc
-  - name: "Prihs Node 150 | BUNKER ⚡ | Германия 🇩🇪 #166 | GEM×GPT×YT×TG | 344ms"
-    type: vless
-    server: 77.221.157.45
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 151 | BUNKER ⚡ | Великобритания 🇬🇧 #168 | GPT×TG×GEM×YT | 350ms"
-    type: ss
-    server: 3.9.13.148
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-    udp: true
-  - name: "Prihs Node 152 | BUNKER ⚡ | Великобритания 🇬🇧 #169 | GEM×GPT×YT×TG | 354ms"
-    type: ss
-    server: 18.171.135.137
-    port: 443
-    cipher: 2022-blake3-chacha20-poly1305
-    password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
-    udp: true
-  - name: "Prihs Node 153 | BUNKER ⚡ | Майотта 🇾🇹 #170 | GPT×TG×GEM×YT | 355ms"
-    type: trojan
-    server: 151.115.101.137
-    port: 443
-    password: Jbg-RebNAdmgs5hQdbFcAmuwFkDyQs6v
-    udp: true
-    sni: static.24ip.me
-    client-fingerprint: firefox
-    alpn:
-      - h2
-      - http/1.1
-  - name: "Prihs Node 154 | BUNKER ⚡ | Нидерланды 🇳🇱 #171 | YT×GPT×TG×GEM | 359ms"
-    type: vless
-    server: 164.37.224.246
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 717252g.nl8.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 155 | BUNKER ⚡ | США 🇺🇸 #172 | GPT×TG×GEM×YT | 361ms"
-    type: ss
-    server: 15.204.246.132
-    port: 7307
-    cipher: aes-256-gcm
-    password: FoOiGlkAA9yPEGP
-    udp: true
-  - name: "Prihs Node 156 | BUNKER ⚡ | Майотта 🇾🇹 #173 | GEM×TG×YT×GPT | 366ms"
-    type: trojan
-    server: static.24ip.me
-    port: 443
-    password: aDCk5ndEP4BSB60oUsAJHzS-xuGY6BFR
-    udp: true
-    sni: static.24ip.me
-    client-fingerprint: firefox
-    alpn:
-      - h2
-      - http/1.1
-  - name: "Prihs Node 157 | BUNKER ⚡ | Россия 🇷🇺 #174 | GPT×TG×GEM×YT | 369ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 2095
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-    client-fingerprint: chrome
-    alpn:
-      - h2
-  - name: "Prihs Node 158 | BUNKER ⚡ | Франция 🇫🇷 #175 | YT×GPT×TG×GEM | 371ms"
-    type: vless
-    server: 167.17.64.176
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    udp: true
-    tls: true
-    servername: cloudflare.com
-    client-fingerprint: ios
-    reality-opts:
       public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
       short-id: d4b7e8c1a9f2b3e5
     flow: xtls-rprx-vision
-  - name: "Prihs Node 159 | BUNKER ⚡ | Майотта 🇾🇹 #176 | GPT×TG×GEM×YT | 375ms"
+  - name: "Prihs Node 024 | BUNKER ⚡ | Италия 🇮🇹 #24 | YT×TG×GPT×GEM | 81ms"
+    type: ss
+    server: 202.50.253.54
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "Prihs Node 025 | BUNKER ⚡ | Россия 🇷🇺 #25 | YT×TG×GPT×GEM | 84ms"
     type: vless
-    server: 13.141.37.245
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    server: 37.252.23.227
+    port: 25566
+    uuid: bebe1aaa-edf0-4d6d-a067-7f9c041f3606
     udp: true
     tls: true
-    servername: 717252g.nl8.h1clayd.click
-    client-fingerprint: chrome
-    reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 160 | BUNKER ⚡ | Майотта 🇾🇹 #177 | GPT×TG×GEM×YT | 383ms"
-    type: vless
-    server: 195.206.235.139
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 717252g.nl8.h1clayd.click
+    servername: kookas.fi
     client-fingerprint: firefox
     reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 161 | BUNKER ⚡ | Майотта 🇾🇹 #178 | GPT×TG×GEM×YT | 385ms"
+      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
+      short-id: 43dcff53849b81e6
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 026 | BUNKER ⚡ | Франция 🇫🇷 #26 | YT×TG×GPT×GEM | 87ms"
+    type: ss
+    server: 172.99.189.142
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "Prihs Node 027 | BUNKER ⚡ | Россия 🇷🇺 #27 | YT×TG×GPT×GEM | 88ms"
+    type: vless
+    server: 201.24.125.191
+    port: 25570
+    uuid: 740b9c33-3f1a-4269-bd09-a9fa7e4a80c1
+    udp: true
+    tls: true
+    servername: kookas.fi
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
+      short-id: 43dcff53849b81e6
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 028 | BUNKER ⚡ | Россия 🇷🇺 #28 | YT×TG×GPT×GEM | 90ms"
+    type: vless
+    server: 201.24.125.191
+    port: 25570
+    uuid: 740b9c33-3f1a-4269-bd09-a9fa7e4a80c1
+    udp: true
+    tls: true
+    servername: kookas.fi
+    client-fingerprint: edge
+    reality-opts:
+      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
+      short-id: 43dcff53849b81e6
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 029 | BUNKER ⚡ | Россия 🇷🇺 #29 | YT×TG×GPT×GEM | 107ms"
+    type: vless
+    server: 201.24.125.191
+    port: 25570
+    uuid: 4411b617-20d4-4cae-a7d9-15012bfa847b
+    udp: true
+    tls: true
+    servername: kookas.fi
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: qB_eMu3ZO_wGITnyIqJ7Kt39-h9oHFnHlQQEqA-r3VA
+      short-id: 43dcff53849b81e6
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 030 | BUNKER ⚡ | США 🇺🇸 #30 | YT×TG×GPT×GEM | 116ms"
+    type: ss
+    server: 216.172.144.199
+    port: 40643
+    cipher: chacha20-ietf-poly1305
+    password: Xd4G9xn7AgT88msCYC9MZfavMUqd3dWFNAvswi6KfaD9YcexptMbPn4cSECEMzDgvAMomAWJHyweqJer99ssMVYGH6TK8k4c
+    udp: true
+  - name: "Prihs Node 031 | BUNKER ⚡ | Великобритания 🇬🇧 #31 | YT×TG×GPT×GEM | 116ms"
+    type: ss
+    server: 185.176.206.9
+    port: 19999
+    cipher: aes-256-gcm
+    password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+    udp: true
+  - name: "Prihs Node 032 | BUNKER ⚡ | Россия 🇷🇺 #32 | YT×TG×GPT×GEM | 138ms"
+    type: vless
+    server: 45.151.30.168
+    port: 443
+    uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
+    udp: true
+    tls: true
+    servername: user-ru24.nfnpx.online
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: CL-wWKkyNovU5MEYj2PMqeBL1FwVt9K0nNwKRoc9w30
+      short-id: ce4cd8d433634055
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 033 | BUNKER ⚡ | США 🇺🇸 #33 | YT×TG×GPT×GEM | 161ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: ios
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 034 | BUNKER ⚡ | США 🇺🇸 #34 | YT×TG×GPT×GEM | 164ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: chrome
+    alpn:
+      - http/1.1
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 035 | BUNKER ⚡ | США 🇺🇸 #35 | YT×TG×GPT×GEM | 167ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 036 | BUNKER ⚡ | США 🇺🇸 #36 | YT×TG×GPT×GEM | 169ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: edge
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 037 | BUNKER ⚡ | США 🇺🇸 #37 | YT×TG×GPT×GEM | 172ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: chrome
+    alpn:
+      - h2
+      - http/1.1
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 038 | BUNKER ⚡ | США 🇺🇸 #38 | YT×TG×GPT×GEM | 173ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: safari
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 039 | BUNKER ⚡ | США 🇺🇸 #39 | YT×TG×GPT×GEM | 174ms"
     type: ss
     server: 138.197.89.234
     port: 28960
     cipher: chacha20-ietf-poly1305
     password: DZRy4Q3QH0jUGfKFl2jDCZ
     udp: true
-  - name: "Prihs Node 162 | BUNKER ⚡ | Майотта 🇾🇹 #179 | GEM×GPT×YT×TG | 389ms"
+  - name: "Prihs Node 040 | BUNKER ⚡ | США 🇺🇸 #40 | YT×TG×GPT×GEM | 175ms"
+    type: vless
+    server: 159.89.87.21
+    port: 28190
+    uuid: 14c80e0e-f7ce-4991-94fc-99a1db4a9b1e
+    udp: true
+    tls: true
+    servername: aws.amazon.com
+    client-fingerprint: firefox
+    reality-opts:
+      public-key: ZJRnFU-1s1JOnO8E9uZ7b00l1fPEh63fGRbdBANFRno
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 041 | BUNKER ⚡ | Германия 🇩🇪 #41 | YT×TG×GPT×GEM | 216ms"
+    type: vless
+    server: 179.254.115.194
+    port: 8443
+    uuid: a6730fb5-a88f-4e9d-992d-e11d19c370d9
+    udp: true
+    tls: true
+    servername: www.oxaeprivett.ru
+    client-fingerprint: randomized
+    reality-opts:
+      public-key: 8UHlz5Ih6x8v2_3-d63cHDxI2HwoAbJIwOzNqunY9Uc
+      short-id: fbcbe39a1765a63d
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 042 | BUNKER ⚡ | Канада 🇨🇦 #42 | YT×TG×GPT×GEM | 235ms"
     type: ss
     server: 192.99.151.230
     port: 8388
     cipher: aes-256-gcm
     password: itzvpn@321
     udp: true
-  - name: "Prihs Node 163 | BUNKER ⚡ | Франция 🇫🇷 #181 | YT×GPT×TG×GEM | 405ms"
+  - name: "Prihs Node 043 | BUNKER ⚡ | Канада 🇨🇦 #43 | YT×TG×GPT×GEM | 246ms"
+    type: ss
+    server: 51.222.136.236
+    port: 8882
+    cipher: aes-256-gcm
+    password: kDWvXYZoTBcGkC4
+    udp: true
+  - name: "Prihs Node 044 | BUNKER ⚡ | Германия 🇩🇪 #44 | YT×TG×GPT×GEM | 299ms"
+    type: ss
+    server: 138.201.189.65
+    port: 1080
+    cipher: aes-256-gcm
+    password: tQEAA77-kx0ciqh-3lu_pIlD
+    udp: true
+  - name: "Prihs Node 045 | BUNKER ⚡ | Сингапур 🇸🇬 #45 | YT×TG×GPT×GEM | 300ms"
     type: vless
-    server: 172.99.189.133
-    port: 52014
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    server: 134.185.81.5
+    port: 47881
+    uuid: 59b203b2-b1bc-4e9c-a9e5-ccb8f691bf72
     udp: true
     tls: true
-    servername: cloudflare.com
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 164 | BUNKER ⚡ | Нидерланды 🇳🇱 #182 | GPT×TG×GEM×YT | 422ms"
-    type: vless
-    server: 164.37.224.238
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 961ec0g.nl13.h1clayd.click
+    servername: www.tesla.com
     client-fingerprint: chrome
     reality-opts:
-      public-key: xn7KVKS5MOnsFrYrEeRS04JssBCOxh12rxegaDFyGkA
-      short-id: 6d289ff0f47c0aac
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 7d5abcd7d8a1
-  - name: "Prihs Node 165 | BUNKER ⚡ | Россия 🇷🇺 #183 | GEM×GPT×YT×TG | 422ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 2097
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-  - name: "Prihs Node 166 | BUNKER ⚡ | Майотта 🇾🇹 #184 | GEM×GPT×YT×TG | 424ms"
-    type: vless
-    server: 13.141.37.243
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 717252g.nl8.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 167 | BUNKER ⚡ | Россия 🇷🇺 #185 | GEM×GPT×YT×TG | 438ms"
-    type: vless
-    server: 78.159.240.11
+      public-key: 6XmXX1QXGodmtqU37Zx9CDHnCnPtonRdq8ieLmt__g4
+      short-id: 38d72071
+    flow: xtls-rprx-vision
+  - name: "Prihs Node 046 | BUNKER ⚡ | Канада 🇨🇦 #46 | YT×TG×GPT×GEM | 343ms"
+    type: ss
+    server: 51.222.141.125
     port: 445
-    uuid: 37af0181-5598-4aad-a040-d926bcb65757
+    cipher: aes-256-gcm
+    password: zDNVedRFPQexG9v
+    udp: true
+  - name: "Prihs Node 047 | BUNKER ⚡ | США 🇺🇸 #47 | YT×TG×GPT×GEM | 1115ms"
+    type: vless
+    server: 216.227.161.95
+    port: 7443
+    uuid: 218fd696-e3a2-4c33-b397-a5f13a82969e
     udp: true
     tls: true
-    servername: passport.yandex.ru
+    servername: media3.abvphelp.cc
     client-fingerprint: firefox
     reality-opts:
-      public-key: VHWmCkZwC5XE-ctv0p8BinjoIx4SWgJUIsZPrhNf6TA
+      public-key: uNqGvaJEIFTFQvAxsTDhetPxkIWzJuBtxXsK0yFMYzM
+      short-id: 48d5cf47
     network: grpc
     grpc-opts:
       grpc-service-name: grpc
-  - name: "Prihs Node 168 | BUNKER ⚡ | Россия 🇷🇺 #186 | GEM×TG×YT×GPT | 453ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 8443
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-    client-fingerprint: ios
-    alpn:
-      - h2
-  - name: "Prihs Node 169 | BUNKER ⚡ | Германия 🇩🇪 #187 | YT×GPT×TG×GEM | 455ms"
-    type: vless
-    server: 152.53.182.222
-    port: 8443
-    uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
-    udp: true
-    tls: true
-    servername: www.github.com
-    client-fingerprint: ios
-    reality-opts:
-      public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-      short-id: 10e6b484e4ec
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 170 | BUNKER ⚡ | Россия 🇷🇺 #188 | GPT×TG×GEM×YT | 465ms"
-    type: trojan
-    server: 159.194.246.98
-    port: 2095
-    password: 5GLNLmNZFM
-    udp: true
-    sni: 159.194.246.98
-  - name: "Prihs Node 171 | BUNKER ⚡ | Россия 🇷🇺 #189 | GEM×GPT×YT×TG | 472ms"
-    type: vless
-    server: 185.178.208.140
-    port: 443
-    uuid: a9e2ac8b-4041-4444-9670-2a9208f590e5
-    udp: true
-    tls: true
-    servername: cubeland.top
-    client-fingerprint: firefox
-    alpn:
-      - http/1.1
-    network: ws
-    ws-opts:
-      path: /api/v2/client/session/connect
-      headers:
-        Host: cubeland.top
-  - name: "Prihs Node 172 | BUNKER ⚡ | Канада 🇨🇦 #190 | GPT×TG×GEM×YT | 485ms"
-    type: ss
-    server: 51.222.155.113
-    port: 5601
-    cipher: aes-256-gcm
-    password: Y6R9pAtvxxzmGC
-    udp: true
-  - name: "Prihs Node 173 | BUNKER ⚡ | Нидерланды 🇳🇱 #191 | GEM×GPT×YT×TG | 499ms"
-    type: vless
-    server: 195.206.235.110
-    port: 443
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-    udp: true
-    tls: true
-    servername: 717252g.nl8.h1clayd.click
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
-      short-id: d3bd772514c87d28
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 204adda7e3da
-  - name: "Prihs Node 174 | BUNKER ⚡ | Майотта 🇾🇹 #192 | YT×GPT×TG×GEM | 501ms"
-    type: vless
-    server: 152.53.182.222
-    port: 8443
-    uuid: 9e42c913-9d18-46ba-8017-93bcd6fce6c2
-    udp: true
-    tls: true
-    servername: www.github.com
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU
-      short-id: 10e6b484e4ec
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 175 | BUNKER ⚡ | Майотта 🇾🇹 #193 | GEM×TG×YT×GPT | 505ms"
-    type: vless
-    server: 89.40.1.66
-    port: 443
-    uuid: 3f726ef3-1385-4715-9ca8-f3513c687240
-    udp: true
-    tls: true
-    servername: 4f008dg.pl9.nodegate.club
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: k-gJmF2YZMvHT0BEhPwFwfggKar4SVwmven3j6PthEo
-      short-id: 5a315c38f545398e
-    network: grpc
-    grpc-opts:
-      grpc-service-name: c93d46252fef
-  - name: "Prihs Node 176 | BUNKER ⚡ | Планета 🌐 #02 | GEM×GPT×TG×YT | 184ms"
-    type: vless
-    server: kfz.enzonic.dev
-    port: 443
-    uuid: 326145ce-3a76-410d-9c40-6b1e0efcc3e8
-    udp: true
-    tls: true
-    servername: kfz.enzonic.dev
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: kfz.enzonic.dev
-  - name: "Prihs Node 177 | BUNKER ⚡ | Майотта 🇾🇹 #03 | GEM×GPT×TG×YT | 198ms"
-    type: vless
-    server: 189.74.118.4
-    port: 443
-    uuid: 7a0c67f3-f73d-44a5-a821-0b6c51a128b1
-    udp: true
-    tls: true
-    servername: mlyn.brumatlas.cc
-    client-fingerprint: firefox
-    alpn:
-      - h2
-    network: grpc
-    grpc-opts:
-      grpc-service-name: r7Kp4mN9tQ2v
-  - name: "Prihs Node 178 | BUNKER ⚡ | Майотта 🇾🇹 #04 | GEM×GPT×TG×YT | 212ms"
-    type: vless
-    server: 193.42.39.206
-    port: 443
-    uuid: c49c95e2-dfaa-4fb7-b253-27e653c52d31
-    udp: true
-    tls: true
-    servername: wesaws1.white-aist.com
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: sRZGu1BrTQKg8pfCu9lcDr1R8PdWTs3bT5fxPUtxaxU
-    flow: xtls-rprx-vision
-  - name: "Prihs Node 179 | BUNKER ⚡ | Майотта 🇾🇹 #05 | GEM×GPT×TG×YT | 258ms"
-    type: vless
-    server: 217.11.164.195
-    port: 443
-    uuid: 743aa979-b073-4884-a4fb-a67ad7683d25
-    udp: true
-    tls: true
-    servername: 8cb1f8g.pl5.hopnode.icu
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: rUieohAZhBAPoON4i4OIOZiJexdEZfQEIaq5uDc7nH0
-      short-id: fc88b09e96dd89ad
-    network: grpc
-    grpc-opts:
-      grpc-service-name: b5211231c2f7
-  - name: "Prihs Node 180 | BUNKER ⚡ | Германия 🇩🇪 #06 | GEM×GPT×TG×YT | 267ms"
-    type: vless
-    server: 45.9.120.46
-    port: 443
-    uuid: f89f6a45-0ef5-463e-b0ce-10ceb7ba6044
-    udp: true
-    tls: true
-    servername: 00a70eg.il1.safetunn.shop
-    client-fingerprint: firefox
-    reality-opts:
-      public-key: 9tLNjaDv04IT7lzxxv9GmHY8TZy1OdZ1IYJKGJcI7xI
-      short-id: 93dc5bd3c245edc3
-    network: grpc
-    grpc-opts:
-      grpc-service-name: 6b8f273de0a8
 proxy-groups:
   - name: Prihs Auto Select
     type: url-test
