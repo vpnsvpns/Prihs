@@ -1,109 +1,65 @@
-name: PrihVPN Mega Split Update
+name: Update MIFA from Telegram
 
 on:
   schedule:
-    - cron: '0 * * * *'   # Авто-запуск каждый час
-  workflow_dispatch:      # Кнопка для ручного запуска
+    - cron: '5 * * * *'   # Авто-запуск каждый час
+  workflow_dispatch:      # Кнопка ручного запуска
 
 jobs:
   update:
     runs-on: ubuntu-latest
     permissions:
-      contents: write     # Права на запись в репозиторий для github-actions[bot]
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch and Process All Configs
+      - name: Fetch and Update mifa.json
         run: |
-          # Паттерн: ссылка от схемы ДО КОНЦА СТРОКИ,
-          # чтобы название после # (с пробелами, флагами, кириллицей) сохранялось целиком
           RE="(vless|vmess|trojan|ss|ssr|hysteria2|hy2|tuic)://.*"
 
-          # Универсальный парсер:
-          # 1) открытые ссылки в тексте
-          # 2) если пусто — весь файл как один base64
-          # 3) если пусто — построчный base64
-          parse_into() {
-            src="$1"; dst="$2"; tmp="$3"
-            : > "$tmp"
-            tr -d '\r' < "$src" 2>/dev/null | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > "$tmp"
-            if ! grep -q . "$tmp"; then
-              base64 -d -i "$src" 2>/dev/null | tr -d '\r' | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > "$tmp"
-            fi
-            if ! grep -q . "$tmp"; then
-              while IFS= read -r line || [ -n "$line" ]; do
-                if [ -z "$line" ]; then continue; fi
-                printf '%s\n' "$line" | tr -d '\r' | base64 -d -i 2>/dev/null | tr -d '\r' | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' >> "$tmp" || true
-              done < "$src"
-              (awk '!seen[$0]++' "$tmp" > "$tmp.dedup" && mv "$tmp.dedup" "$tmp") || true
-            fi
-            cat "$tmp" >> "$dst"
-          }
-
-          # 1. Создаем и принудительно очищаем целевые файлы и буферы
-          : > white.json
-          : > ros.json
-          : > mifa.json
-          : > raw_white.txt
-          : > temp_ros.txt
-          : > temp_mifa.txt
-          : > temp_mifa_tg.txt
-          : > tmp_links.txt
-
-          # 2. Скачиваем источники
-          curl -sL "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt" -o raw_white.txt
-          curl -sL "https://gitverse.ru/api/repos/Pizduk/PizdukVPN/raw/branch/master/sub.txt" -o temp_ros.txt || true
-          curl -sL "https://gitverse.ru/api/repos/ru-wbl/wl/raw/branch/master/KvRuVPN/KvRuVPN.txt" -o temp_mifa.txt || true
-
-          # 2b. Вытаскиваем актуальную ссылку mifa.* из Telegram (любой путь после "/") и скачиваем
+          # 1. Вытаскиваем актуальную ссылку mifa.* из поста Telegram (любой путь после "/")
           MIFA_URL=$(curl -sL --max-time 20 "https://t.me/mifa_world/1310/42161?embed=1" \
             | grep -oE 'https?://([a-zA-Z0-9-]+\.)*mifa\.[a-zA-Z]+/[^"'\'' <>&]+' \
             | head -n 1 || true)
-          if [ -n "$MIFA_URL" ]; then
-            echo "MIFA URL from TG: $MIFA_URL"
-            curl -sL --max-time 20 -A "v2rayN/6.0" "$MIFA_URL" -o temp_mifa_tg.txt || true
-          else
+
+          if [ -z "$MIFA_URL" ]; then
             echo "MIFA URL not found in TG post"
+            exit 0
           fi
 
-          # 3. Генерируем фирменные шапки БЕЗ таймстампов (первые 4 строки)
-          {
-            echo "#profile-update-interval: 1"
-            echo "#profile-title: PrihVPN⚡ White"
-            echo "#announce: Все обновы в тг PrihsVPN!"
-            echo ""
-          } > white.json
-          {
-            echo "#profile-update-interval: 1"
-            echo "#profile-title: PrihVPN⚡ Ros"
-            echo "#announce: Все обновы в тг PrihsVPN!"
-            echo ""
-          } > ros.json
+          echo "MIFA URL from TG: $MIFA_URL"
+          curl -sL --max-time 20 -A "v2rayN/6.0" "$MIFA_URL" -o temp_mifa_tg.txt
+
+          # 2. Парсим (обычный текст или Base64)
+          : > tmp_links.txt
+          tr -d '\r' < temp_mifa_tg.txt | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
+          if ! grep -q . tmp_links.txt; then
+            base64 -d -i temp_mifa_tg.txt 2>/dev/null | tr -d '\r' | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
+          fi
+
+          if ! grep -q . tmp_links.txt; then
+            echo "No valid configs found, keeping old mifa.json"
+            rm -f temp_mifa_tg.txt tmp_links.txt
+            exit 0
+          fi
+
+          # 3. Сохраняем первые 4 строки описания и дописываем серверы после них
           {
             echo "#profile-update-interval: 1"
             echo "#profile-title: PrihVPN⚡ Mifa Full"
             echo "#announce: Все обновы в тг PrihsVPN!"
             echo ""
+            cat tmp_links.txt
           } > mifa.json
 
-          # 4. Парсим источники (в mifa.json добавляются оба, без дублей, строки 1-4 не трогаются)
-          parse_into raw_white.txt    white.json tmp_links.txt
-          parse_into temp_ros.txt     ros.json   tmp_links.txt
-          parse_into temp_mifa.txt    mifa.json  tmp_links.txt
-          parse_into temp_mifa_tg.txt mifa.json  tmp_links.txt
-          { head -n 4 mifa.json; tail -n +5 mifa.json | awk '!seen[$0]++'; } > mifa.json.tmp && mv mifa.json.tmp mifa.json
-
-          # 5. Выметаем весь временный мусор
-          rm -f raw_white.txt temp_ros.txt temp_mifa.txt temp_mifa_tg.txt tmp_links.txt
-
-          # 6. Страховка: шаг всегда завершается с нулевым кодом
-          exit 0
+          echo "Updated mifa.json: $(wc -l < tmp_links.txt) configs"
+          rm -f temp_mifa_tg.txt tmp_links.txt
 
       - name: Commit and Push
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add white.json ros.json mifa.json
-          git commit -m "Mega Split Update (Clean Headers) $(date -u +%H:%M:%S)" || echo "No changes to commit"
-          git push origin main || git push --force origin main
+          git add mifa.json
+          git commit -m "Update mifa.json from TG $(date -u +%H:%M:%S)" || echo "No changes to commit"
+          git push origin main
