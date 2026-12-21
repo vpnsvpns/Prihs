@@ -18,30 +18,50 @@ jobs:
         run: |
           RE="(vless|vmess|trojan|ss|ssr|hysteria2|hy2|tuic)://.*"
 
-          # 1. Вытаскиваем актуальную ссылку mifa.* из поста Telegram (любой путь после "/")
-          MIFA_URL=$(curl -sL --max-time 20 "https://t.me/mifa_world/1310/42161?embed=1" \
-            | grep -oE 'https?://([a-zA-Z0-9-]+\.)*mifa\.[a-zA-Z]+/[^"'\'' <>&]+' \
-            | head -n 1 || true)
+          # 1. Вытаскиваем актуальную ссылку mifa.* из поста Telegram (пробуем несколько URL)
+          MIFA_URL=""
+          for TG_URL in \
+            "https://t.me/mifa_world/42161?embed=1" \
+            "https://t.me/mifa_world/1310/42161?embed=1" \
+            "https://t.me/s/mifa_world/42161"
+          do
+            echo "Trying: $TG_URL"
+            TG_PAGE=$(curl -sL --max-time 20 -A "Mozilla/5.0" "$TG_URL" || true)
+            echo "Response bytes: ${#TG_PAGE}"
+            MIFA_URL=$(printf '%s' "$TG_PAGE" \
+              | grep -oE 'https?://([a-zA-Z0-9-]+\.)*mifa\.[a-zA-Z]+/[^"'\'' <>&\\]+' \
+              | head -n 1 || true)
+            if [ -n "$MIFA_URL" ]; then
+              break
+            fi
+          done
 
           if [ -z "$MIFA_URL" ]; then
-            echo "MIFA URL not found in TG post"
-            exit 0
+            echo "ERROR: MIFA URL not found in any TG endpoint"
+            exit 1
           fi
 
           echo "MIFA URL from TG: $MIFA_URL"
-          curl -sL --max-time 20 -A "v2rayN/6.0" "$MIFA_URL" -o temp_mifa_tg.txt
+          HTTP_CODE=$(curl -sL --max-time 20 -A "v2rayN/6.0" -w "%{http_code}" "$MIFA_URL" -o temp_mifa_tg.txt)
+          echo "Sub HTTP status: $HTTP_CODE, bytes: $(wc -c < temp_mifa_tg.txt)"
 
           # 2. Парсим (обычный текст или Base64)
           : > tmp_links.txt
           tr -d '\r' < temp_mifa_tg.txt | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
           if ! grep -q . tmp_links.txt; then
-            base64 -d -i temp_mifa_tg.txt 2>/dev/null | tr -d '\r' | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
+            echo "Plain text empty, trying base64 decode..."
+            tr -d ' \t\r\n' < temp_mifa_tg.txt | base64 -d -i 2>/dev/null \
+              | tr -d '\r' | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
           fi
 
-          if ! grep -q . tmp_links.txt; then
-            echo "No valid configs found, keeping old mifa.json"
+          COUNT=$(wc -l < tmp_links.txt)
+          echo "Parsed configs: $COUNT"
+
+          if [ "$COUNT" -eq 0 ]; then
+            echo "ERROR: No valid configs found, keeping old mifa.json"
+            head -c 300 temp_mifa_tg.txt; echo ""
             rm -f temp_mifa_tg.txt tmp_links.txt
-            exit 0
+            exit 1
           fi
 
           # 3. Сохраняем первые 4 строки описания и дописываем серверы после них
@@ -53,7 +73,7 @@ jobs:
             cat tmp_links.txt
           } > mifa.json
 
-          echo "Updated mifa.json: $(wc -l < tmp_links.txt) configs"
+          echo "Updated mifa.json: $COUNT configs"
           rm -f temp_mifa_tg.txt tmp_links.txt
 
       - name: Commit and Push
