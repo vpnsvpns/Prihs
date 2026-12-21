@@ -990,22 +990,6 @@ https://vpnsvpns.github.io/Prihs/mifa.json
 <img src="https://github.com/vpnsvpns/Prihs/blob/main/qr-codes/mifa.png?raw=true" width="220" height="220" alt="QR Главная сабка">
 </details>
 
-### 💾 Резервная сабка (Ros)
-https://vpnsvpns.github.io/Prihs/ros.json
-<details>
-<summary>📱 Показать QR-код</summary>
-
-<img src="https://github.com/vpnsvpns/Prihs/blob/main/qr-codes/ros.png?raw=true?raw=true" width="220" height="220" alt="QR Резервная сабка">
-</details>
-
-### 💾 Дополнительная сабка (White для белых списков)
-https://vpnsvpns.github.io/Prihs/white.json
-<details>
-<summary>📱 Показать QR-код</summary>
-
-<img src="https://github.com/vpnsvpns/Prihs/blob/main/qr-codes/white.png?raw=true" width="220" height="220" alt="QR Дополнительная сабка">
-</details>
-
 ---
 
 ## ✈️ Прокси для Telegram
