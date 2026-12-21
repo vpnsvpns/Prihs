@@ -51,9 +51,9 @@ jobs:
           : > tmp_links.txt
 
           # 2. Скачиваем источники — все три одинаковым обычным curl, без User-Agent
-          curl -sL "https://github.com/theakres/VPN/raw/main/bwl" -o raw_white.txt || true
-          curl -sL "https://raw.githubusercontent.com/novavpnfree/Nova-vpn/refs/heads/main/Real%20nova%20vpn" -o temp_ros.txt || true
-          curl -sL "https://hub.mos.ru/akelladejavu/bunker/-/raw/main/BLWL_MIX.txt" -o temp_mifa.txt || true
+          curl -sL "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/WHITE-CIDR-RU-all.txt" -o raw_white.txt || true
+          curl -sL "https://gitverse.ru/api/repos/Pizduk/PizdukVPN/raw/branch/master/sub.txt" -o temp_ros.txt || true
+          curl -sL "https://gitverse.ru/api/repos/ru-wbl/wl/raw/branch/master/KvRuVPN/KvRuVPN.txt" -o temp_mifa.txt || true
 
           # 3. Генерируем фирменные шапки БЕЗ таймстампов
           {
