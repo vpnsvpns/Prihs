@@ -2,84 +2,58 @@ name: Update MIFA from Telegram
 
 on:
   schedule:
-    - cron: '5 * * * *'   # Авто-запуск каждый час
-  workflow_dispatch:      # Кнопка ручного запуска
+    - cron: '5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-mifa
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch and Update mifa.json
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch subscription (direct + relay)
+        id: direct
+        continue-on-error: true
+        env:
+          MIFA_OUT: mifa.json
+          MIFA_STATE: .mifa_state.json
+        run: node scripts/update-mifa.mjs direct
+
+      - name: Install Playwright (fallback only)
+        if: steps.direct.outcome == 'failure'
         run: |
-          RE="(vless|vmess|trojan|ss|ssr|hysteria2|hy2|tuic)://.*"
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.66.1
+          npx playwright install --with-deps chromium
 
-          # 1. Вытаскиваем актуальную ссылку mifa.* из поста Telegram (пробуем несколько URL)
-          MIFA_URL=""
-          for TG_URL in \
-            "https://t.me/mifa_world/42161?embed=1" \
-            "https://t.me/mifa_world/1310/42161?embed=1" \
-            "https://t.me/s/mifa_world/42161"
-          do
-            echo "Trying: $TG_URL"
-            TG_PAGE=$(curl -sL --max-time 20 -A "Mozilla/5.0" "$TG_URL" || true)
-            echo "Response bytes: ${#TG_PAGE}"
-            MIFA_URL=$(printf '%s' "$TG_PAGE" \
-              | grep -oE 'https?://([a-zA-Z0-9-]+\.)*mifa\.[a-zA-Z]+/[^"'\'' <>&\\]+' \
-              | head -n 1 || true)
-            if [ -n "$MIFA_URL" ]; then
-              break
-            fi
-          done
+      - name: Fetch subscription (browser fallback)
+        if: steps.direct.outcome == 'failure'
+        env:
+          MIFA_OUT: mifa.json
+          MIFA_STATE: .mifa_state.json
+        run: node scripts/update-mifa.mjs browser
 
-          if [ -z "$MIFA_URL" ]; then
-            echo "ERROR: MIFA URL not found in any TG endpoint"
-            exit 1
-          fi
-
-          echo "MIFA URL from TG: $MIFA_URL"
-          HTTP_CODE=$(curl -sL --max-time 20 -A "v2rayN/6.0" -w "%{http_code}" "$MIFA_URL" -o temp_mifa_tg.txt)
-          echo "Sub HTTP status: $HTTP_CODE, bytes: $(wc -c < temp_mifa_tg.txt)"
-
-          # 2. Парсим (обычный текст или Base64)
-          : > tmp_links.txt
-          tr -d '\r' < temp_mifa_tg.txt | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
-          if ! grep -q . tmp_links.txt; then
-            echo "Plain text empty, trying base64 decode..."
-            tr -d ' \t\r\n' < temp_mifa_tg.txt | base64 -d -i 2>/dev/null \
-              | tr -d '\r' | grep -E -o -i "$RE" | grep -v "0.0.0.0" | sed 's/[[:space:]]*$//' | awk '!seen[$0]++' > tmp_links.txt
-          fi
-
-          COUNT=$(wc -l < tmp_links.txt)
-          echo "Parsed configs: $COUNT"
-
-          if [ "$COUNT" -eq 0 ]; then
-            echo "ERROR: No valid configs found, keeping old mifa.json"
-            head -c 300 temp_mifa_tg.txt; echo ""
-            rm -f temp_mifa_tg.txt tmp_links.txt
-            exit 1
-          fi
-
-          # 3. Сохраняем первые 4 строки описания и дописываем серверы после них
-          {
-            echo "#profile-update-interval: 1"
-            echo "#profile-title: PrihVPN⚡ Mifa Full"
-            echo "#announce: Все обновы в тг PrihsVPN!"
-            echo ""
-            cat tmp_links.txt
-          } > mifa.json
-
-          echo "Updated mifa.json: $COUNT configs"
-          rm -f temp_mifa_tg.txt tmp_links.txt
-
-      - name: Commit and Push
+      - name: Commit and push
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add mifa.json
-          git commit -m "Update mifa.json from TG $(date -u +%H:%M:%S)" || echo "No changes to commit"
-          git push origin main
+          if git diff --cached --quiet; then
+            echo "No changes to mifa.json"
+            exit 0
+          fi
+          git commit -m "Update mifa.json from TG $(date -u +%H:%M:%S)"
+          git push
