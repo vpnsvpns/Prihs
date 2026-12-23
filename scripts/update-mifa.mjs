@@ -25,11 +25,12 @@ const STATE_FILE = path.resolve(process.env.MIFA_STATE || '.mifa_state.json');
 const MODE = (process.argv[2] || 'direct').toLowerCase();
 const RELAY_ENABLED = process.env.MIFA_DISABLE_RELAY !== '1';
 const DIRECT_ENABLED = process.env.MIFA_DISABLE_DIRECT !== '1';
+const CHAT_ENABLED = process.env.MIFA_DISABLE_CHAT !== '1';
 const PROXY_URL = process.env.MIFA_PROXY || '';
 const MIN_CONFIGS = Math.max(1, Number(process.env.MIFA_MIN_CONFIGS || 1));
+const MAX_CHAT_WORDS = Math.max(0, Number(process.env.MIFA_MAX_CHAT_WORDS || 60));
 
 const UA_CLIENT = 'v2rayN/6.0';
-const UA_CLIENT2 = 'v2rayNG/1.9.16';
 const UA_BROWSER =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
@@ -50,7 +51,17 @@ const BASE64_PREFIXES = [
   'dHVpYzovLw', // tuic://
 ];
 
-const DIRECT_UAS = [UA_CLIENT, UA_BROWSER, UA_CLIENT2];
+const STOP_WORDS = new Set(
+  (
+    'http https www mifa world telegram tme vless vmess trojan ss ssr hysteria hy2 tuic ' +
+    'proxy proxies vpn subscription config configs update obnov happ v2ray clash ' +
+    'streisand shadowrocket karing neko singbox android windows linux iphone ios mac ' +
+    'server servers port tls reality ws grpc key link links site user agent bot bots ' +
+    'true false null html php js json'
+  ).split(/\s+/),
+);
+
+const DIRECT_UAS = [UA_CLIENT, UA_BROWSER];
 const TELEGRAM_ENDPOINTS = [
   `https://tg.i-c-a.su/json/${CHANNEL}/?id=${POST_ID}&limit=1`,
   `https://t.me/${CHANNEL}/${POST_ID}?embed=1`,
@@ -62,6 +73,10 @@ const TELEGRAM_ENDPOINTS = [
 
 function log(...args) {
   console.log(`[mifa]`, ...args);
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function decodeEntities(value) {
@@ -126,23 +141,66 @@ function parsePostPayload(raw, source) {
   return { url, hint, text, source };
 }
 
-async function fetchText(url, { headers = {}, timeoutMs = 25000 } = {}) {
-  const response = await fetch(url, {
-    redirect: 'follow',
-    headers: {
-      'user-agent': UA_BROWSER,
-      'accept': '*/*',
-      'accept-language': 'ru-RU,ru;q=0.9,en;q=0.8',
-      'cache-control': 'no-cache',
-      ...headers,
-    },
-    signal: AbortSignal.timeout(timeoutMs),
-  });
-  const body = await response.text();
-  return { response, body };
+async function fetchText(url, { headers = {}, timeoutMs = 25000, allowPartial = false } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      redirect: 'follow',
+      headers: {
+        'user-agent': UA_BROWSER,
+        'accept': '*/*',
+        'accept-language': 'ru-RU,ru;q=0.9,en;q=0.8',
+        'cache-control': 'no-cache',
+        ...headers,
+      },
+      signal: controller.signal,
+    });
+
+    if (!allowPartial || !response.body) {
+      const body = await response.text();
+      return { response, body, partial: false };
+    }
+
+    const reader = response.body.getReader();
+    const chunks = [];
+    let partial = false;
+    for (;;) {
+      try {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) chunks.push(Buffer.from(value));
+      } catch {
+        partial = true;
+        break;
+      }
+    }
+    try {
+      await reader.cancel();
+    } catch {
+      // stream is already closed/aborted
+    }
+    const body = Buffer.concat(chunks).toString('utf8');
+    return { response, body, partial };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function fetchPost() {
+  if (process.env.MIFA_URL) {
+    const post = {
+      url: process.env.MIFA_URL,
+      hint: process.env.MIFA_HINT || '',
+      text: '',
+      source: 'env:MIFA_URL',
+    };
+    log(`Post source: env:MIFA_URL`);
+    log(`Post URL: ${post.url}`);
+    log(`Hint: ${post.hint || '(none)'}`);
+    return post;
+  }
+
   const failures = [];
   for (const endpoint of TELEGRAM_ENDPOINTS) {
     try {
@@ -187,12 +245,149 @@ async function fetchPost() {
   throw new Error(`MIFA URL not found. ${failures.join(' | ')}`);
 }
 
+function parseRssMessages(xml) {
+  const messages = [];
+  for (const block of String(xml).split(/<item\b[^>]*>/i).slice(1)) {
+    const description = (block.match(/<description>([\s\S]*?)<\/description>/i) || [])[1] || '';
+    const title = (block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
+    const text = `${htmlToText(decodeEntities(description))}\n${htmlToText(decodeEntities(title))}`.trim();
+    if (text) messages.push({ text });
+  }
+  return messages;
+}
+
+function parseJsonMessages(raw) {
+  const data = JSON.parse(raw);
+  return (Array.isArray(data?.messages) ? data.messages : [])
+    .map((message) => ({ text: htmlToText(String(message?.message || '')) }))
+    .filter((message) => message.text);
+}
+
+function extractChatCandidates(messages) {
+  const direct = [];
+  const scores = new Map();
+
+  const addDirect = (value) => {
+    try {
+      const parsed = new URL(stripTrailingPunctuation(value));
+      if (!parsed.pathname.replace(/\/+$/, '')) return;
+      const clean = parsed.toString();
+      if (!direct.includes(clean)) direct.push(clean);
+    } catch {
+      // not a URL
+    }
+  };
+
+  const addWord = (word, score) => {
+    if (!/^[a-z0-9]{2,32}$/.test(word)) return;
+    if (STOP_WORDS.has(word)) return;
+    if (!/[a-z]/.test(word) && !/^\d{4,10}$/.test(word)) return;
+    const current = scores.get(word) || 0;
+    if (score > current) scores.set(word, score);
+  };
+
+  messages.forEach((message, index) => {
+    const text = String(message.text || '');
+    const recency = Math.max(0, messages.length - index);
+
+    for (const match of text.matchAll(
+      /https?:\/\/(?:[a-z0-9-]+\.)*mifa\.[a-z]{2,}\/[^\s"'<>]*/gi,
+    )) {
+      addDirect(match[0]);
+    }
+
+    const withoutUrls = text
+      .replace(/https?:\/\/\S+/gi, ' ')
+      .replace(/\bwww\.\S+/gi, ' ');
+    const compact = withoutUrls.replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+    const contextual =
+      /mifa|ссылк|ребус|ответ|разгад|word|слов|phoenix|phonix/i.test(withoutUrls);
+
+    if (/^\d{4,10}$/.test(compact)) addWord(compact, 600 + recency);
+
+    for (const match of withoutUrls.matchAll(/\b[A-Za-z][A-Za-z0-9]{2,31}\b/g)) {
+      const word = match[0].toLowerCase();
+      let score = 10;
+      if (compact === word) score = 600;
+      else if (contextual) score = 150;
+      addWord(word, score + recency);
+    }
+  });
+
+  const ranked = [...scores.entries()].sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+  );
+  const words = ranked.slice(0, MAX_CHAT_WORDS).map(([word]) => word);
+  const hasStrong = direct.length > 0 || ranked.slice(0, MAX_CHAT_WORDS).some(([, score]) => score >= 600);
+  return { direct: direct.slice(0, 12), words, hasStrong };
+}
+
+async function fetchChatCandidates() {
+  if (!CHAT_ENABLED) return { direct: [], words: [], hasStrong: false };
+
+  const sources = [
+    {
+      url: `https://tg.i-c-a.su/rss/${CHANNEL}?limit=100`,
+      kind: 'rss',
+      accept: 'application/rss+xml,application/xml;q=0.9,*/*;q=0.8',
+    },
+    {
+      url: `https://tg.i-c-a.su/json/${CHANNEL}/?limit=100`,
+      kind: 'json',
+      accept: 'application/json,*/*;q=0.8',
+    },
+  ];
+
+  for (const source of sources) {
+    try {
+      const { response, body, partial } = await fetchText(source.url, {
+        headers: { accept: source.accept },
+        timeoutMs: 25000,
+        allowPartial: source.kind === 'rss',
+      });
+      if (!response.ok || !body) {
+        log(`chat ${source.kind}: HTTP ${response.status}`);
+        continue;
+      }
+      const messages =
+        source.kind === 'json' ? parseJsonMessages(body) : parseRssMessages(body);
+      if (!messages.length) {
+        log(`chat ${source.kind}: no messages parsed`);
+        continue;
+      }
+      const candidates = extractChatCandidates(messages);
+      log(
+        `chat ${source.kind}: ${messages.length} messages${partial ? ' (partial)' : ''}, links=${candidates.direct.length}, words=${candidates.words.length}`,
+      );
+      return candidates;
+    } catch (error) {
+      log(`chat ${source.kind} failed: ${error?.message || error}`);
+    }
+  }
+  return { direct: [], words: [], hasStrong: false };
+}
+
 function hintLetters(hint) {
   const found = new Set();
   for (const char of String(hint).normalize('NFKC')) {
     if (/[a-z]/i.test(char)) found.add(char.toLowerCase());
   }
   return [...found];
+}
+
+function hintWordCandidates(baseUrl, hint) {
+  const origin = new URL(baseUrl).origin;
+  const words = [
+    ...String(hint || '')
+      .toLowerCase()
+      .matchAll(/[a-z][a-z0-9]{2,31}/g),
+  ].map((match) => match[0]);
+  const result = words.map((word) => `${origin}/${encodeURIComponent(word)}`);
+  if (words.length > 1) {
+    const joined = words.join('');
+    if (joined.length <= 32) result.push(`${origin}/${encodeURIComponent(joined)}`);
+  }
+  return [...new Set(result)];
 }
 
 function buildCandidates(originalUrl, hint) {
@@ -219,12 +414,16 @@ function buildCandidates(originalUrl, hint) {
   };
 
   const hintChars = hintLetters(hint);
+  const hintSet = new Set(hintChars);
+  const priority = PRIORITY_LETTERS.split('');
   const firstLetters = hintChars.length
-    ? hintChars.sort(
-        (a, b) =>
-          PRIORITY_LETTERS.indexOf(a) - PRIORITY_LETTERS.indexOf(b),
+    ? [...hintChars].sort(
+        (a, b) => PRIORITY_LETTERS.indexOf(a) - PRIORITY_LETTERS.indexOf(b),
       )
-    : PRIORITY_LETTERS.split('');
+    : priority;
+  const restLetters = hintChars.length
+    ? priority.filter((letter) => !hintSet.has(letter))
+    : [];
 
   const addInsertions = (letters) => {
     for (const letter of letters) {
@@ -233,16 +432,19 @@ function buildCandidates(originalUrl, hint) {
       }
     }
   };
-
-  // 1) Insert the hinted letter(s) at every position. /phonix + e -> /phoenix.
-  addInsertions(firstLetters);
-
-  // 2) Replace one character, remove one character, or swap neighbours.
-  for (const letter of firstLetters) {
-    for (let i = 0; i < base.length; i += 1) {
-      add(base.slice(0, i) + letter + base.slice(i + 1));
+  const addSubstitutions = (letters) => {
+    for (const letter of letters) {
+      for (let i = 0; i < base.length; i += 1) {
+        add(base.slice(0, i) + letter + base.slice(i + 1));
+      }
     }
-  }
+  };
+
+  // 1) Hinted letter insertions. /phonix + e -> /phoenix.
+  addInsertions(firstLetters);
+  addSubstitutions(firstLetters);
+
+  // 2) Structural edits: remove one character or swap neighbours.
   for (let i = 0; i < base.length; i += 1) {
     add(base.slice(0, i) + base.slice(i + 1));
   }
@@ -250,13 +452,58 @@ function buildCandidates(originalUrl, hint) {
     add(base.slice(0, i) + base[i + 1] + base[i] + base.slice(i + 2));
   }
 
-  // 3) If the spoiler did not contain a usable letter, try common letters too.
-  if (hintChars.length) {
-    const rest = PRIORITY_LETTERS.split('').filter((l) => !hintChars.includes(l));
-    addInsertions(rest);
-  }
+  // 3) The hint may not name the missing letter; try the rest of the alphabet.
+  addInsertions(restLetters);
+  addSubstitutions(restLetters);
 
   return [...candidates];
+}
+
+async function buildCandidatePlan(post) {
+  const origin = new URL(post.url).origin;
+  const chat = await fetchChatCandidates();
+  const chatDirect = chat.direct.slice(0, 12);
+  const chatWords = chat.words.map((word) => `${origin}/${encodeURIComponent(word)}`);
+  const hintWords = hintWordCandidates(post.url, post.hint);
+  const edits = buildCandidates(post.url, post.hint);
+
+  // Chat links/words first (people post the solved path), then deterministic
+  // hint edits, then the wider edit fallback.
+  const ordered = [
+    ...chatDirect,
+    ...chatWords.slice(0, 10),
+    ...edits.slice(0, 8),
+    ...hintWords,
+    ...chatWords.slice(10),
+    ...edits.slice(8),
+  ];
+
+  const candidates = [];
+  const seen = new Set();
+  const add = (url) => {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    candidates.push(url);
+  };
+  ordered.forEach(add);
+
+  const strongOrder = [
+    ...chatDirect,
+    ...chatWords.slice(0, 10),
+    ...edits.slice(0, 8),
+    ...hintWords,
+  ];
+  const strongSet = new Set(strongOrder);
+  const strong = candidates.filter((url) => strongSet.has(url));
+
+  log(
+    `Candidates: total=${candidates.length} strong=${strong.length || Math.min(8, candidates.length)} ` +
+      `chatLinks=${chatDirect.length} chatWords=${chatWords.length} hintWords=${hintWords.length} edits=${edits.length}`,
+  );
+  return {
+    candidates,
+    strong: strong.length ? strong : candidates.slice(0, 8),
+  };
 }
 
 function configFragment(value) {
@@ -413,12 +660,14 @@ async function saveConfigs(configs) {
   log(`Updated ${OUT_FILE}: ${configs.length} configs`);
 }
 
-async function saveState(post) {
-  await writeFile(
-    STATE_FILE,
-    JSON.stringify({ url: post.url, hint: post.hint, source: post.source }, null, 2) + '\n',
-    'utf8',
-  );
+async function saveState(post, candidates = []) {
+  const value = {
+    url: post.url,
+    hint: post.hint,
+    source: post.source,
+    candidates: candidates.slice(0, 80),
+  };
+  await writeFile(STATE_FILE, JSON.stringify(value, null, 2) + '\n', 'utf8');
 }
 
 async function loadState() {
@@ -431,8 +680,8 @@ async function loadState() {
   return null;
 }
 
-async function tryDirectList(candidates) {
-  for (const userAgent of DIRECT_UAS) {
+async function tryDirectList(candidates, userAgents = DIRECT_UAS) {
+  for (const userAgent of userAgents) {
     for (const candidate of candidates) {
       const result = await fetchParse(candidate, {
         'user-agent': userAgent,
@@ -445,6 +694,7 @@ async function tryDirectList(candidates) {
         await saveConfigs(result.configs);
         return true;
       }
+      await sleep(120);
     }
   }
   return false;
@@ -452,7 +702,8 @@ async function tryDirectList(candidates) {
 
 async function tryRelayList(candidates) {
   if (!RELAY_ENABLED) return false;
-  for (const candidate of candidates) {
+  let consecutive429 = 0;
+  for (const candidate of candidates.slice(0, 20)) {
     const relay = translateUrl(candidate);
     const result = await fetchParse(relay, {
       'user-agent': UA_BROWSER,
@@ -465,31 +716,39 @@ async function tryRelayList(candidates) {
       await saveConfigs(result.configs);
       return true;
     }
+    consecutive429 = result.httpStatus === 429 ? consecutive429 + 1 : 0;
+    if (consecutive429 >= 3) {
+      log('Relay rate-limited (429 x3); stopping relay attempts');
+      break;
+    }
+    await sleep(350);
   }
   return false;
 }
 
 async function runDirect() {
   const post = await fetchPost();
-  await saveState(post);
-  const candidates = buildCandidates(post.url, post.hint);
-  const primary = candidates.slice(0, 8);
-  const secondary = candidates.slice(8);
-  log(`Candidates: ${candidates.length} (primary: ${primary.length})`);
+  const plan = await buildCandidatePlan(post);
+  await saveState(post, plan.candidates);
+  const strongSet = new Set(plan.strong);
+  const primary = plan.strong.slice(0, 24);
+  const secondary = plan.candidates
+    .filter((url) => !strongSet.has(url))
+    .slice(0, 60);
 
-  // Fast path: original spelling and hinted-letter insertions, direct first.
+  // Fast path: solved chat links, hint edits, and likely chat words.
   if (DIRECT_ENABLED && await tryDirectList(primary)) return;
   if (await tryRelayList(primary)) return;
 
-  // Slower path: substitutions/deletions/swaps and extra letters.
+  // Bounded slower path: one client UA, no relay flood.
   if (secondary.length) {
     log(`Trying ${secondary.length} secondary candidates`);
-    if (DIRECT_ENABLED && await tryDirectList(secondary)) return;
-    if (await tryRelayList(secondary)) return;
+    if (DIRECT_ENABLED && await tryDirectList(secondary, [UA_CLIENT])) return;
   }
 
   if (!DIRECT_ENABLED) log('Direct requests disabled by MIFA_DISABLE_DIRECT=1');
   if (!RELAY_ENABLED) log('Relay disabled by MIFA_DISABLE_RELAY=1');
+  if (!CHAT_ENABLED) log('Chat harvesting disabled by MIFA_DISABLE_CHAT=1');
   log('No valid subscription via direct/relay; browser fallback is required');
   process.exitCode = 2;
 }
@@ -567,9 +826,14 @@ async function solveKeyGate(page, sequence, hint) {
 async function runBrowser() {
   const saved = await loadState();
   const post = saved?.url ? saved : await fetchPost();
-  await saveState(post);
-  const allCandidates = buildCandidates(post.url, post.hint);
-  const candidates = allCandidates.slice(0, 20);
+  let candidates;
+  if (Array.isArray(saved?.candidates) && saved.candidates.length) {
+    candidates = saved.candidates.slice(0, 30);
+  } else {
+    const plan = await buildCandidatePlan(post);
+    candidates = plan.candidates.slice(0, 30);
+    await saveState(post, plan.candidates);
+  }
   log(`Browser candidates: ${candidates.length}`);
 
   let chromium;
